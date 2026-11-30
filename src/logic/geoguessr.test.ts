@@ -113,3 +113,38 @@ describe('GeoGuessr import', () => {
     expect(averageScore([{ totalScore: 10756 }, { totalScore: 18205 }, { totalScore: 12347 }])).toBe(13769)
   })
 })
+
+import reference from './fixtures/reference-games.json'
+import { parseTime } from './geoguessr'
+
+describe("Nicolas's 3 reference games (baseline 2026-11-30)", () => {
+  const games = reference.map(parseGame)
+
+  it('totals 10 756, 18 205, 12 347 → average 13 769', () => {
+    expect(games.map((g) => g.totalScore)).toEqual([10756, 18205, 12347])
+    expect(averageScore(games)).toBe(13769)
+    // the sum of the rounds gives the same totals
+    expect(games.map((g) => g.rounds.reduce((s, r) => s + r.score, 0))).toEqual([10756, 18205, 12347])
+  })
+
+  it('reads the 7-decimal timestamps and decodes the panoIds', () => {
+    expect(parseTime('2026-11-30T13:06:19.4740000Z')).toBe(Date.parse('2026-11-30T13:06:19.474Z'))
+    expect(games[0]!.playedAt).toBe(Date.parse('2026-11-30T13:06:19.474Z'))
+    expect(games[0]!.rounds[0]!.panoId).toBe('m8XwH_kfZiuxzyQhIVdKUA')
+    expect(games[0]!.mapName).toBe('A Community World')
+  })
+
+  it('point-in-polygon finds the same real country as GeoGuessr on all 15 rounds', () => {
+    for (const g of games)
+      for (const r of g.rounds) expect(lookup(r.lat, r.lng)?.iso2, `${g.token} round ${r.index + 1}`).toBe(r.streakCode)
+  })
+
+  it('finds the mistakes noted by the coach', () => {
+    const all = games.flatMap((g) => enrichRounds(g, lookup))
+    const wrong = all.filter((r) => !r.countryOk).map((r) => `${r.trueIso}>${r.guessIso}`)
+    expect(wrong).toEqual(['AU>ZA', 'ZA>CL', 'CH>AT', 'OM>TN', 'MO>MY', 'LT>RO', 'CO>ES'])
+    const contWrong = all.filter((r) => r.continentOk === false).map((r) => `${r.trueIso}>${r.guessIso}`)
+    expect(contWrong).toEqual(['AU>ZA', 'ZA>CL', 'OM>TN', 'CO>ES'])
+    expect(all.filter((r) => r.countryOk)).toHaveLength(8)
+  })
+})

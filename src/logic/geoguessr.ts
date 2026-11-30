@@ -74,6 +74,13 @@ const num = (v: unknown): number | undefined => {
 
 type Json = Record<string, unknown>
 
+/** GeoGuessr writes 7 decimals ("13:06:19.4740000Z"); keep 3 so every browser can read it. */
+export function parseTime(v: unknown): number | undefined {
+  if (typeof v !== 'string') return undefined
+  const t = Date.parse(v.replace(/(.d{3})d+/, '$1'))
+  return Number.isFinite(t) ? t : undefined
+}
+
 export function parseGame(raw: unknown): ParsedGame {
   const g = raw as Json
   if (!g || typeof g !== 'object' || !Array.isArray(g.rounds) || typeof g.token !== 'string')
@@ -99,7 +106,7 @@ export function parseGame(raw: unknown): ParsedGame {
       lng,
       panoId: decodePanoId(r.panoId as string | undefined),
       streakCode: typeof r.streakLocationCode === 'string' ? r.streakLocationCode.toUpperCase() : undefined,
-      startTime: typeof r.startTime === 'string' ? Date.parse(r.startTime) || undefined : undefined,
+      startTime: parseTime(r.startTime),
       guess: hasGuess ? { lat: glat!, lng: glng! } : undefined,
       timedOut,
       score,
@@ -107,7 +114,10 @@ export function parseGame(raw: unknown): ParsedGame {
       timeS: num(guess.time),
     })
   })
-  const total = num((player.totalScore as Json | undefined)?.amount) ?? rounds.reduce((s, r) => s + r.score, 0)
+  const total =
+    num(player.totalScoreInPoints) ??
+    num((player.totalScore as Json | undefined)?.amount) ??
+    rounds.reduce((s, r) => s + r.score, 0)
   return {
     token: g.token,
     mapName: typeof g.mapName === 'string' ? g.mapName : 'Unknown map',

@@ -1,0 +1,41 @@
+[
+  {"token":"yYEFpL8yRttu31hd","type":"standard","mode":"standard","timeLimit":120,"forbidMoving":true,"mapName":"A Community World",
+   "rounds":[
+    {"lat":9.656681571231424,"lng":125.39212937100503,"panoId":"6D385877485F6B665A6975787A7951684956644B5541","streakLocationCode":"ph","startTime":"2026-11-30T13:06:19.4740000Z"},
+    {"lat":-34.692749191511986,"lng":149.00200675452024,"panoId":"59567477765677447761534E53573732566867357A41","streakLocationCode":"au","startTime":"2026-11-30T13:08:19.8960000Z"},
+    {"lat":-30.968956480029682,"lng":22.135903223697994,"panoId":"374375422D43582D63414D74544E3264464D47615A51","streakLocationCode":"za","startTime":"2026-11-30T13:09:23.8580000Z"},
+    {"lat":37.78391539113655,"lng":29.012808377935286,"panoId":"4A67785A6E564331346D5459417362363856354F7477","streakLocationCode":"tr","startTime":"2026-11-30T13:10:49.3410000Z"},
+    {"lat":-3.293830153181518,"lng":102.87071165997918,"panoId":"583071794E55624957367463796B7054507845623067","streakLocationCode":"id","startTime":"2026-11-30T13:12:12.0820000Z"}],
+   "player":{"totalScoreInPoints":10756,"guesses":[
+    {"lat":10.786126852367921,"lng":123.10110592173056,"timedOut":false,"timedOutWithGuess":false,"roundScoreInPoints":4298,"distanceInMeters":280399.8327729738,"streakLocationCode":null,"time":116},
+    {"lat":-29.26750391974346,"lng":24.700920901915467,"timedOut":false,"timedOutWithGuess":false,"roundScoreInPoints":15,"distanceInMeters":10812053.553564182,"streakLocationCode":null,"time":60},
+    {"lat":-26.331376299258288,"lng":-69.05259992305012,"timedOut":false,"timedOutWithGuess":false,"roundScoreInPoints":47,"distanceInMeters":8644571.280704647,"streakLocationCode":null,"time":84},
+    {"lat":41.184542400172276,"lng":41.88562741575657,"timedOut":false,"timedOutWithGuess":false,"roundScoreInPoints":2665,"distanceInMeters":1166311.8785938614,"streakLocationCode":null,"time":78},
+    {"lat":-6.2120386645661,"lng":106.7972770631438,"timedOut":false,"timedOutWithGuess":false,"roundScoreInPoints":3731,"distanceInMeters":542747.2364468952,"streakLocationCode":null,"time":30}]}},
+  {"token":"veXcPK2jEpveEzIS","type":"standard","mode":"standard","timeLimit":120,"forbidMoving":true,"mapName":"A Community World",
+   "rounds":[
+    {"lat":13.615937469887974,"lng":106.87485792050543,"panoId":"564967624358464D686E466D6E71734A6572564C5867","streakLocationCode":"kh","startTime":"2026-11-30T13:17:07.0030000Z"},
+    {"lat":37.59002858328409,"lng":33.92638022334443,"panoId":"564F4F6B50635F46664F37786E4E4E346F38344B7477","streakLocationCode":"tr","startTime":"2026-11-30T13:17:54.3720000Z"},
+    {"lat":47.1202386183773,"lng":8.24503226415468,"panoId":"696C514449484865505349447868487A566571312D77","streakLocationCode":"ch","startTime":"2026-11-30T13:18:50.5460000Z"},
+    {"lat":22.25023514857548,"lng":59.64707132792605,"panoId":"626A6A656C6A726A374433433978427568426E384B51","streakLocationCode":"om","startTime":"2026-11-30T13:19:29.2120000Z"},
+    {"lat":23.588233256630815,"lng":89.17800918211611,"panoId":"4A674E456C4D49597044716A476A767A364F50585577","streakLocationCode":"bd","startTime":"2026-11-30T13:21:20.8380000Z"}],
+   "player":{"totalScoreInPoints":18205,"guesses":[
+    {"lat":12.092634043220336,"lng":104.99689267785011,"timedOut":false,"timedOutWithGuess":false,"roundScoreInPoints":4334,"distanceInMeters":264830.9918813144,"streakLocationCode":null,"time":40},
+    {"lat":37.37679447017907,"lng":30.97611187473177,"timedOut":false,"timedOutWithGuess":false,"roundScoreInPoints":4342,"distanceInMeters":261387.7875582518,"streakLocationCode":null,"time":53},
+    {"lat":47.2136330932112,"lng":10.904633684421746,"timedOut":false,"timedOutWithGuess":false,"roundScoreInPoints":4485,"distanceInMeters":201317.4322597924,"streakLocationCode":null,"time":34},
+    {"lat":35.40054864709972,"lng":9.454873134409917,"timedOut":false,"timedOutWithGuess":false,"roundScoreInPoints":328,"distanceInMeters":5046537.497180544,"streakLocationCode":null,"time":108},
+    {"lat":23.788937436629322,"lng":90.21778256158983,"timedOut":false,"timedOutWithGuess":false,"roundScoreInPoints":4716,"distanceInMeters":108202.1232048899,"streakLocationCode":null,"time":24}]}},
+  {"token":"fB6wKzZO2fDBDsQh","type":"standard","mode":"standard","timeLimit":120,"forbidMoving":true,"mapName":"A Community World",
+   "rounds":[
+    {"lat":47.85393611588535,"lng":-70.42915714726958,"panoId":"39614F4D6263344136636343684A656B6E5F5F673051","streakLocationCode":"ca","startTime":"2026-11-30T13:25:07.6490000Z"},
+    {"lat":22.131451574588098,"lng":113.5674262914724,"panoId":"6D777A7443486D2D4C37766B35664B5261332D776A67","streakLocationCode":"mo","startTime":"2026-11-30T13:26:42.2380000Z"},
+    {"lat":55.840766931870355,"lng":21.467697701353188,"panoId":"6C486E7144345669784F5854344C4858486872675551","streakLocationCode":"lt","startTime":"2026-11-30T13:27:51.0890000Z"},
+    {"lat":48.00601144272888,"lng":-3.2646718664939542,"panoId":"62776C35486F654B784D62757131596C4F3153345977","streakLocationCode":"fr","startTime":"2026-11-30T13:28:23.9450000Z"},
+    {"lat":5.379509807615894,"lng":-75.71038419494535,"panoId":"39574A2D386378546976354F5145476A6C71414C3251","streakLocationCode":"co","startTime":"2026-11-30T13:28:54.8410000Z"}],
+   "player":{"totalScoreInPoints":12347,"guesses":[
+    {"lat":47.3278450174409,"lng":-75.66253616627509,"timedOut":false,"timedOutWithGuess":false,"roundScoreInPoints":4037,"distanceInMeters":396717.8404044222,"streakLocationCode":null,"time":82},
+    {"lat":3.333866850211683,"lng":102.41099504892365,"timedOut":false,"timedOutWithGuess":false,"roundScoreInPoints":1361,"distanceInMeters":2411985.584741855,"streakLocationCode":null,"time":63},
+    {"lat":46.09324022325458,"lng":21.543945888655127,"timedOut":false,"timedOutWithGuess":false,"roundScoreInPoints":2786,"distanceInMeters":1083888.4920465176,"streakLocationCode":null,"time":31},
+    {"lat":47.41899488855507,"lng":2.066154821881261,"timedOut":false,"timedOutWithGuess":false,"roundScoreInPoints":4021,"distanceInMeters":404060.0693974304,"streakLocationCode":null,"time":29},
+    {"lat":28.765220825024887,"lng":-17.870843997484325,"timedOut":false,"timedOutWithGuess":false,"roundScoreInPoints":142,"distanceInMeters":6600345.366727207,"streakLocationCode":null,"time":56}]}}
+]
