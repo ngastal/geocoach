@@ -113,3 +113,17 @@ export function contentIssues(): ContentIssue[] {
   }
   return issues
 }
+
+const regionNames = new Intl.DisplayNames(['en'], { type: 'region' })
+
+/** Display name for any ISO2 code (country sheet name first, then the browser's list). */
+export function countryName(iso2: string | undefined): string {
+  if (!iso2) return '—'
+  const c = byIso.get(iso2)
+  if (c) return c.country
+  try {
+    return regionNames.of(iso2) ?? iso2
+  } catch {
+    return iso2
+  }
+}

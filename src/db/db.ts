@@ -47,6 +47,8 @@ export interface Attempt {
   continentOk?: boolean
   countryOk?: boolean
   regionPts?: number
+  /** Right/wrong for drills without a country stage (e.g. script sprint). */
+  ok?: boolean
   ms?: number
   detail?: string
 }

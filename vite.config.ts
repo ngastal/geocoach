@@ -8,5 +8,7 @@ export default defineConfig({
   base: repo ? `/${repo}/` : '/',
   plugins: [react()],
   server: { port: 5173, strictPort: true },
+  // The world map (≈ 750 kB) is its own chunk, loaded only on the first import.
+  build: { chunkSizeWarningLimit: 800 },
   test: { environment: 'node' },
 })

@@ -7,6 +7,16 @@ export interface Settings {
   theme: 'auto' | 'light' | 'dark'
   /** Local count of Street View loads: { 'YYYY-MM': n } */
   svLoads: Record<string, number>
+  /** Today's coach session in progress (null when none). */
+  session: ActiveSession | null
+}
+
+export interface ActiveSession {
+  minutes: 60 | 120
+  startedAt: number
+  index: number
+  blockStartedAt: number
+  finished: boolean
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -14,6 +24,7 @@ export const DEFAULT_SETTINGS: Settings = {
   sessionMinutes: 60,
   theme: 'auto',
   svLoads: {},
+  session: null,
 }
 
 /** Keys never exported (the Google key stays on this device). */
