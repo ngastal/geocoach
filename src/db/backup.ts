@@ -1,4 +1,4 @@
-// Export / import complet en JSON (sauvegarde + envoi au coach).
+// Full JSON export / import (backup + sending to the coach).
 import { db, TABLE_NAMES, type TableName } from './db'
 import { PRIVATE_KEYS } from './settings'
 
@@ -25,7 +25,7 @@ export async function exportAll(): Promise<BackupFile> {
     app: BACKUP_APP,
     format: BACKUP_FORMAT,
     exportedAt: new Date().toISOString(),
-    note: 'Sauvegarde GeoCoach. La clé Google Maps n’est jamais incluse.',
+    note: 'GeoCoach backup. The Google Maps key is never included.',
     tables,
   }
 }
@@ -37,20 +37,20 @@ export function parseBackup(text: string): BackupFile {
   try {
     data = JSON.parse(text)
   } catch {
-    throw new BackupError('Ce fichier n’est pas du JSON valide.')
+    throw new BackupError('This file is not valid JSON.')
   }
   const b = data as Partial<BackupFile>
   if (!b || b.app !== BACKUP_APP || typeof b.tables !== 'object' || b.tables === null)
-    throw new BackupError('Ce fichier n’est pas une sauvegarde GeoCoach.')
+    throw new BackupError('This file is not a GeoCoach backup.')
   if ((b.format ?? 0) > BACKUP_FORMAT)
-    throw new BackupError('Sauvegarde faite avec une version plus récente de GeoCoach.')
+    throw new BackupError('Backup made with a newer version of GeoCoach.')
   for (const t of Object.keys(b.tables))
     if (!Array.isArray((b.tables as Record<string, unknown>)[t]))
-      throw new BackupError(`Table « ${t} » illisible.`)
+      throw new BackupError(`Table "${t}" is unreadable.`)
   return b as BackupFile
 }
 
-/** Remplace toutes les données par celles de la sauvegarde (la clé Google actuelle est conservée). */
+/** Replaces all data with the backup (the current Google key is kept). */
 export async function importAll(backup: BackupFile): Promise<Record<string, number>> {
   const counts: Record<string, number> = {}
   await db.transaction('rw', TABLE_NAMES.map((t) => db.table(t)), async () => {
@@ -70,7 +70,7 @@ export async function importAll(backup: BackupFile): Promise<Record<string, numb
   return counts
 }
 
-/** Efface tout ; garde la clé Google si demandé. */
+/** Erases everything; keeps the Google key if asked. */
 export async function resetAll(keepGoogleKey: boolean): Promise<void> {
   await db.transaction('rw', TABLE_NAMES.map((t) => db.table(t)), async () => {
     const keep = keepGoogleKey ? await db.settings.get('googleKey') : undefined

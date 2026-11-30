@@ -4,8 +4,8 @@ import { db } from './db'
 export interface Settings {
   googleKey: string
   sessionMinutes: 60 | 120
-  theme: 'auto' | 'clair' | 'sombre'
-  /** Compteur local des chargements Street View : { 'AAAA-MM': n } */
+  theme: 'auto' | 'light' | 'dark'
+  /** Local count of Street View loads: { 'YYYY-MM': n } */
   svLoads: Record<string, number>
 }
 
@@ -16,7 +16,7 @@ export const DEFAULT_SETTINGS: Settings = {
   svLoads: {},
 }
 
-/** Clés jamais exportées (la clé Google reste sur cet appareil). */
+/** Keys never exported (the Google key stays on this device). */
 export const PRIVATE_KEYS: (keyof Settings)[] = ['googleKey']
 
 export async function getSettings(): Promise<Settings> {

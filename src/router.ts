@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-/** Routage minimal par « # » (compatible GitHub Pages sans configuration). */
+/** Minimal "#" routing (works on GitHub Pages with no setup). */
 export function useRoute(): string[] {
   const read = () => window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent)
   const [route, setRoute] = useState(read)

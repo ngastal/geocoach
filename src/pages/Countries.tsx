@@ -4,39 +4,39 @@ import { CONTINENTS, type Continent, type Country } from '../content/types'
 import { href } from '../router'
 import ReportButton from '../components/ReportButton'
 
-export default function Fiches({ iso }: { iso?: string }) {
+export default function Countries({ iso }: { iso?: string }) {
   if (iso) {
     const c = byIso.get(iso.toUpperCase())
-    if (c) return <FicheDetail c={c} />
+    if (c) return <CountryDetail c={c} />
   }
-  return <FicheList />
+  return <CountryList />
 }
 
-function FicheList() {
+function CountryList() {
   const [q, setQ] = useState('')
   const [cont, setCont] = useState<Continent | ''>('')
   const list = useMemo(() => {
     const nq = normName(q)
     return countries
       .filter((c) => !cont || c.continent === cont)
-      .filter((c) => !nq || normName(c.nameFr).includes(nq) || normName(c.country).includes(nq))
-      .sort((a, b) => a.nameFr.localeCompare(b.nameFr, 'fr'))
+      .filter((c) => !nq || normName(c.country).includes(nq))
+      .sort((a, b) => a.country.localeCompare(b.country, 'en'))
   }, [q, cont])
 
   return (
     <section className="stack">
-      <h1>Fiches pays</h1>
+      <h1>Country sheets</h1>
       <input
         type="search"
         className="input"
-        placeholder="Chercher un pays…"
+        placeholder="Search a country…"
         value={q}
         onChange={(e) => setQ(e.target.value)}
-        aria-label="Chercher un pays"
+        aria-label="Search a country"
       />
       <div className="chips">
         <button className={'chip' + (cont === '' ? ' on' : '')} onClick={() => setCont('')}>
-          Tous
+          All
         </button>
         {CONTINENTS.map((c) => (
           <button key={c} className={'chip' + (cont === c ? ' on' : '')} onClick={() => setCont(c)}>
@@ -44,12 +44,12 @@ function FicheList() {
           </button>
         ))}
       </div>
-      <p className="muted small">{list.length} pays</p>
+      <p className="muted small">{list.length} countries</p>
       <ul className="fiche-list">
         {list.map((c) => (
           <li key={c.iso2}>
-            <a href={href('fiches/' + c.iso2)}>
-              <span>{c.nameFr}</span>
+            <a href={href('countries/' + c.iso2)}>
+              <span>{c.country}</span>
               <span className={'tier tier-' + c.tier}>{c.tier}</span>
             </a>
           </li>
@@ -63,42 +63,39 @@ function Field({ label, value }: { label: string; value: string }) {
   return (
     <div className="field">
       <dt>{label}</dt>
-      <dd>{value.trim() ? value : <span className="todo">À compléter</span>}</dd>
+      <dd>{value.trim() ? value : <span className="todo">To be completed</span>}</dd>
     </div>
   )
 }
 
-function FicheDetail({ c }: { c: Country }) {
+function CountryDetail({ c }: { c: Country }) {
   const groups = clustersOf(c.iso2)
   const oneLook = level1.oneLook.filter((o) => findCountries(o.country).some((x) => x.iso2 === c.iso2))
   return (
     <section className="stack">
-      <a href={href('fiches')} className="small">
-        ← Toutes les fiches
+      <a href={href('countries')} className="small">
+        ← All countries
       </a>
-      <h1>
-        {c.nameFr} <span className="muted small">({c.country})</span>
-      </h1>
+      <h1>{c.country}</h1>
       <div className="row wrap">
         <span className="pill">{c.continent}</span>
         <span className={'tier tier-' + c.tier}>{c.tier}</span>
-        <span className="pill">Conduite à {c.drive === 'L' ? 'gauche' : 'droite'}</span>
+        <span className="pill">Drives on the {c.drive === 'L' ? 'left' : 'right'}</span>
       </div>
 
       <div className="card">
-        <p className="muted small">Texte de countries.json (rédigé en anglais par le coach).</p>
         <dl className="fields">
-          <Field label="Écriture / langue" value={c.script} />
-          <Field label="Indices clés" value={c.tells} />
-          <Field label="Lignes" value={c.lines} />
-          <Field label="Plaques" value={c.plates} />
-          <Field label="Confondu avec" value={c.confused_with} />
+          <Field label="Script / language" value={c.script} />
+          <Field label="Key clues" value={c.tells} />
+          <Field label="Lines" value={c.lines} />
+          <Field label="Plates" value={c.plates} />
+          <Field label="Confused with" value={c.confused_with} />
         </dl>
         {c.confusedIso.length > 0 && (
-          <div className="chips">
+          <div className="chips" style={{ marginTop: '0.75rem' }}>
             {c.confusedIso.map((i) => (
-              <a key={i} className="chip" href={href('fiches/' + i)}>
-                {byIso.get(i)?.nameFr}
+              <a key={i} className="chip" href={href('countries/' + i)}>
+                {byIso.get(i)?.country}
               </a>
             ))}
           </div>
@@ -107,7 +104,7 @@ function FicheDetail({ c }: { c: Country }) {
 
       {oneLook.length > 0 && (
         <div className="card">
-          <h2>Un seul regard</h2>
+          <h2>One look</h2>
           <ul>
             {oneLook.map((o) => (
               <li key={o.tell}>{o.tell}</li>
@@ -118,18 +115,18 @@ function FicheDetail({ c }: { c: Country }) {
 
       {groups.length > 0 && (
         <div className="card">
-          <h2>Groupes de confusion</h2>
+          <h2>Confusion groups</h2>
           {groups.map((g) => (
             <details key={g.id}>
               <summary>{g.name}</summary>
-              <p className="muted small">Membres : {g.members.join(', ')}</p>
+              <p className="muted small">Members: {g.members.join(', ')}</p>
               <ul>
                 {g.discriminators.map((d) => (
                   <li key={d.clue}>
-                    <strong>{d.clue} :</strong>{' '}
+                    <strong>{d.clue}:</strong>{' '}
                     {Object.entries(d.values)
                       .map(([k, v]) => `${k} → ${v}`)
-                      .join(' ; ')}
+                      .join('; ')}
                   </li>
                 ))}
               </ul>
@@ -140,9 +137,9 @@ function FicheDetail({ c }: { c: Country }) {
 
       <div className="row wrap">
         <a className="btn" href={c.plonkitUrl} target="_blank" rel="noreferrer">
-          Voir sur Plonk It ↗
+          Open on Plonk It ↗
         </a>
-        <ReportButton source={`Fiche ${c.nameFr}`} />
+        <ReportButton source={`Sheet ${c.country}`} />
       </div>
     </section>
   )

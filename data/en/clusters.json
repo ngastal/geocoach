@@ -1,0 +1,150 @@
+{
+  "version": "2026-11-30",
+  "note": "Level 2.3 confusion groups, in learning order (frequency x mistakes observed for Nicolas). Each discriminator is a clue that separates the members. Source: countries.json. English translation of data/clusters.json (French original written by the coach).",
+  "clusters": [
+    {
+      "id": "southern-hemisphere-left",
+      "name": "Southern hemisphere, left-hand traffic",
+      "members": ["Australia", "New Zealand", "South Africa", "Botswana", "Namibia", "Lesotho", "Eswatini"],
+      "why": "Mistake Australia → South Africa (game 1).",
+      "discriminators": [
+        {"clue": "Edge lines", "values": {"Australia": "white", "New Zealand": "white center + yellow no-overtaking line", "South Africa / Botswana / Lesotho / Eswatini": "YELLOW edges + white center"}},
+        {"clue": "Bollards", "values": {"Australia": "white posts with red reflector, everywhere in the countryside", "South Africa": "rare, mostly kilometer markers"}},
+        {"clue": "Car / camera", "values": {"South Africa": "sky-blue Gen 4; Gen 2 in Southern Africa = South Africa", "Botswana / Lesotho / Eswatini": "Gen 3"}},
+        {"clue": "Landscape", "values": {"Australia": "eucalyptus, red soil inland", "New Zealand": "very green, hills, ferns", "Botswana": "flat and dry", "Lesotho": "rocky treeless hills", "Eswatini": "green mountains", "Namibia": "desert, empty roads"}}
+      ]
+    },
+    {
+      "id": "gulf-maghreb",
+      "name": "Middle East and Maghreb",
+      "members": ["Oman", "United Arab Emirates", "Qatar", "Jordan", "Israel", "Palestine", "Lebanon", "Tunisia"],
+      "why": "Mistake Oman → Tunisia (game 2).",
+      "discriminators": [
+        {"clue": "Second language on signs", "values": {"Gulf + Jordan": "English", "Tunisia / Lebanon": "French", "Israel": "Hebrew + Arabic + English"}},
+        {"clue": "Lines", "values": {"Oman / UAE / Israel / Jordan": "yellow edges", "Tunisia": "white, red-and-white curbs", "Qatar": "yellow center"}},
+        {"clue": "Landscape", "values": {"Oman": "bare rock mountains + desert", "UAE / Qatar": "flat desert, sand on the road", "Jordan": "white stone buildings", "Tunisia": "east coast only, olive trees"}},
+        {"clue": "Misc", "values": {"Qatar": "T-shaped poles", "Oman": "white truck, antenna at the front", "Israel": "yellow plates", "Tunisia": "follow car"}}
+      ]
+    },
+    {
+      "id": "spanish-americas",
+      "name": "Spanish-speaking world (Spain vs the Americas)",
+      "members": ["Spain", "Mexico", "Guatemala", "Costa Rica", "Panama", "Dominican Republic", "Colombia", "Ecuador", "Peru", "Bolivia", "Chile", "Argentina", "Uruguay", "Paraguay"],
+      "why": "Mistake Colombia → Canary Islands (game 3).",
+      "discriminators": [
+        {"clue": "Center line", "values": {"Spain": "WHITE", "Chile": "white (only one in South America)", "all others": "YELLOW"}},
+        {"clue": "Stop sign word", "values": {"Spain": "STOP", "Mexico / Guatemala / Costa Rica": "ALTO", "South America + Dominican Rep.": "PARE"}},
+        {"clue": "Plates", "values": {"Colombia": "yellow", "Argentina / Uruguay / Paraguay / Brazil": "Mercosur (blue strip on top)", "Argentina (old)": "black"}},
+        {"clue": "Car", "values": {"Argentina": "black Gen 3 car", "Mexico": "white with short antenna (blue in Gen 4)", "Peru / Colombia": "dark grey in Gen 4", "Guatemala": "grey with roof rack", "Ecuador": "white with short antenna"}},
+        {"clue": "Poles / bollards", "values": {"Mexico": "octagonal poles", "Argentina": "A-frame concrete poles", "Guatemala": "base painted red", "Ecuador": "small round bollards with two red rings", "Spain": "bollard with black band + yellow rectangle"}}
+      ]
+    },
+    {
+      "id": "southeast-asia",
+      "name": "Southeast Asia",
+      "members": ["Thailand", "Cambodia", "Laos", "Vietnam", "Malaysia", "Singapore", "Indonesia", "Philippines"],
+      "why": "Mistake Macau → Malaysia and forgot the driving side in the Philippines.",
+      "discriminators": [
+        {"clue": "Driving side", "values": {"left": "Thailand, Malaysia, Singapore, Indonesia", "right": "Cambodia, Laos, Vietnam, Philippines"}},
+        {"clue": "Script", "values": {"Thailand": "Thai", "Laos": "Lao", "Cambodia": "Khmer", "Vietnam": "Latin with stacked accents", "Malaysia / Indonesia": "Latin (BERHENTI = Malaysia, Jl. = Indonesia)", "Philippines": "English / Filipino"}},
+        {"clue": "Plates", "values": {"Malaysia / Singapore": "black with white letters", "Indonesia": "black, 3 parts", "Thailand": "white", "Laos": "yellow"}},
+        {"clue": "Lines", "values": {"Thailand / Cambodia / Vietnam": "yellow center", "Malaysia": "all white + black-and-white curbs", "Indonesia": "white, orange center on recent imagery", "Philippines": "often concrete roads"}}
+      ]
+    },
+    {
+      "id": "western-europe",
+      "name": "Western Europe",
+      "members": ["France", "Belgium", "Luxembourg", "Switzerland", "Spain", "Portugal", "Italy"],
+      "why": "Very frequent group; Brittany pinned in the center (game 3).",
+      "discriminators": [
+        {"clue": "Plates", "values": {"Italy": "blue strips on both sides", "Portugal": "yellow strip on the right", "Luxembourg": "yellow", "Belgium": "red characters, 1-ABC-123 format", "Switzerland": "white with coat of arms"}},
+        {"clue": "Bollards", "values": {"France": "big white bollard with red reflector", "Spain": "black band + yellow rectangle", "Belgium": "plain white", "Luxembourg": "white rectangle, two dots on the back"}},
+        {"clue": "Lines", "values": {"France": "long edge dashes, diamond-shaped dashes", "Belgium": "tightly spaced dotted lines"}},
+        {"clue": "Misc", "values": {"France": "wooden poles with a small blue tag; Brittany = granite, slate, hedgerows", "Portugal": "tapered concrete 'ladder' poles", "Switzerland": "low camera"}}
+      ]
+    },
+    {
+      "id": "central-europe",
+      "name": "Central Europe",
+      "members": ["Germany", "Austria", "Switzerland", "Czechia", "Slovakia", "Poland", "Hungary", "Slovenia"],
+      "why": "Mistake Switzerland → Austria (game 2).",
+      "discriminators": [
+        {"clue": "Bollards", "values": {"Austria": "black top, red reflector in front, grey behind", "Slovenia": "black top, red in front, white behind", "Hungary": "red in front, white behind", "Czechia": "two orange rectangles in front", "Slovakia": "black segment with white or orange reflector", "Poland": "red band all the way around"}},
+        {"clue": "Camera", "values": {"Switzerland": "low camera", "Germany": "all Gen 4, blurred blue car, blurred houses"}},
+        {"clue": "Language", "values": {"Poland": "ł ż ś", "Czechia": "ř ů ě", "Slovakia": "ľ ô ä", "Hungary": "ő ű, 'utca'", "Slovenia": "č š ž without ć"}},
+        {"clue": "Misc", "values": {"Czechia / Slovakia / Hungary": "taped antenna", "Poland": "town entry signs with the town outline, roadside crosses", "Germany": "yellow town signs with black border"}}
+      ]
+    },
+    {
+      "id": "nordic-baltic",
+      "name": "Nordic and Baltic countries",
+      "members": ["Norway", "Sweden", "Finland", "Denmark", "Estonia", "Latvia", "Lithuania", "Iceland"],
+      "why": "Mistake Lithuania → Romania (game 3).",
+      "discriminators": [
+        {"clue": "Lines", "values": {"Norway": "yellow center", "Sweden / Denmark": "short edge dashes", "Baltic states": "all white, lots of gravel roads"}},
+        {"clue": "Bollards", "values": {"Sweden": "white, black rectangle containing a white rectangle", "Finland": "same + snow poles", "Latvia": "yellow or white rectangle, two dots on the back", "Lithuania": "orange on one side, white on the other", "Estonia": "chunky, 3D look", "Iceland": "yellow"}},
+        {"clue": "Language", "values": {"Norway / Denmark": "æ ø å", "Sweden": "å ä ö", "Finland": "ä ö, doubled vowels", "Estonia": "õ", "Latvia": "ā ē ī ķ", "Lithuania": "ė į ų", "Iceland": "þ ð"}},
+        {"clue": "Landscape", "values": {"Baltic states": "very flat + forests (≠ hilly Romania)", "Norway": "fjords, mountains", "Denmark": "flat farmland", "Iceland": "no trees at all"}}
+      ]
+    },
+    {
+      "id": "balkans-turkey",
+      "name": "Balkans, Greece, Turkey",
+      "members": ["Croatia", "Bosnia and Herzegovina", "Serbia", "Montenegro", "Kosovo", "Albania", "North Macedonia", "Greece", "Bulgaria", "Romania", "Turkey"],
+      "why": "Turkey wrongly regionalized twice.",
+      "discriminators": [
+        {"clue": "Script", "values": {"Croatia": "Latin č ć đ", "Serbia / Montenegro / Bosnia": "Cyrillic + Latin", "North Macedonia": "Cyrillic ѓ ќ ј", "Bulgaria": "Cyrillic, Latin names", "Greece": "Greek + Latin", "Albania / Kosovo": "ë ç", "Romania": "ș ț", "Turkey": "ı ğ ş, DUR"}},
+        {"clue": "Plates", "values": {"Turkey": "blue TR strip on the left (looks like an EU plate)", "Albania": "blue strips on both sides"}},
+        {"clue": "Bollards", "values": {"Turkey": "white with red rectangle, nothing on the back", "Greece / North Macedonia": "black and white, red square on one side", "Montenegro": "black top + red rectangle", "Croatia": "black rectangle", "Serbia": "off-center red reflector"}},
+        {"clue": "Misc", "values": {"Turkey": "minarets, yellow taxis; plain + mountains to the south = Konya", "Albania": "red soil, bunkers", "Romania": "Dacia cars, concrete poles with yellow tag", "Bulgaria": "yellow checkered taxis", "Greece": "small roadside shrines"}}
+      ]
+    },
+    {
+      "id": "cyrillic-east",
+      "name": "Greater Cyrillic East",
+      "members": ["Russia", "Ukraine", "Kazakhstan", "Kyrgyzstan", "Mongolia"],
+      "why": "Very frequent in ranked (Russia), letters easy to confuse.",
+      "discriminators": [
+        {"clue": "Letters", "values": {"Ukraine": "і ї є ґ", "Russia": "ы э ъ", "Kazakhstan": "ә ғ қ ң ұ", "Kyrgyzstan": "ң ө ү", "Mongolia": "ө ү + doubled vowels"}},
+        {"clue": "Car", "values": {"Ukraine": "red (Gen 3)", "Russia": "black, long antenna", "Kazakhstan": "Gen 4 truck, little blur", "Kyrgyzstan": "silver with four bars", "Mongolia": "tent on the back / snorkel"}},
+        {"clue": "Landscape", "values": {"Kazakhstan / Mongolia": "empty steppe", "Kyrgyzstan": "mountains", "Russia / Ukraine": "forests, tree trunks painted white"}}
+      ]
+    },
+    {
+      "id": "south-asia",
+      "name": "South Asia",
+      "members": ["India", "Bangladesh", "Sri Lanka", "Nepal", "Bhutan"],
+      "why": "Hesitation India/Bangladesh (game 2).",
+      "discriminators": [
+        {"clue": "Script", "values": {"India": "Hindi + regional scripts", "Bangladesh": "Bengali", "Sri Lanka": "Sinhala + Tamil", "Nepal": "Nepali (Devanagari)", "Bhutan": "Dzongkha + English"}},
+        {"clue": "Camera", "values": {"India": "old: huge low-quality blur; recent: Gen 4 smallcam", "Sri Lanka": "Gen 4 low camera"}},
+        {"clue": "Plates", "values": {"Sri Lanka": "white in front, yellow at the back", "Bhutan": "red"}},
+        {"clue": "Landscape", "values": {"Bangladesh": "flat, very green, flooded, green tuk-tuks", "Nepal": "mountains, terraces"}}
+      ]
+    },
+    {
+      "id": "east-west-africa",
+      "name": "East and West Africa",
+      "members": ["Kenya", "Uganda", "Rwanda", "Nigeria", "Ghana", "Senegal"],
+      "why": "Most profitable car meta in the game.",
+      "discriminators": [
+        {"clue": "Driving side", "values": {"Kenya / Uganda": "left", "Rwanda / Nigeria / Ghana / Senegal": "right"}},
+        {"clue": "Car", "values": {"Kenya": "snorkel + following Toyota", "Nigeria": "police car or SUV following", "Ghana": "black tape on the roof rack (older imagery)"}},
+        {"clue": "Plates", "values": {"Senegal": "blue", "Kenya": "long white in front, short yellow at the back", "Nigeria": "green blur"}},
+        {"clue": "Language / landscape", "values": {"Senegal": "French, baobabs", "Rwanda": "terraced hills, Gen 4", "Uganda": "red soil, around Kampala"}}
+      ]
+    },
+    {
+      "id": "north-america-islands",
+      "name": "North America and islands",
+      "members": ["United States", "Canada", "Mexico", "Puerto Rico", "US Virgin Islands", "Guam", "Northern Mariana Islands", "American Samoa", "Bermuda"],
+      "why": "Large volume of rounds.",
+      "discriminators": [
+        {"clue": "Language", "values": {"Canada": "English + French; ARRÊT = Quebec", "Puerto Rico": "Spanish + English, PARE", "Mexico": "Spanish, ALTO"}},
+        {"clue": "Units", "values": {"United States": "mph", "Canada": "km/h", "Puerto Rico": "mph for speed, km for distances"}},
+        {"clue": "Driving side", "values": {"US Virgin Islands / Bermuda": "left", "others": "right"}},
+        {"clue": "Misc", "values": {"Canada": "Gen 2 in the rural north", "Guam / Marianas / Samoa": "American signs on a tropical island"}}
+      ]
+    }
+  ]
+}

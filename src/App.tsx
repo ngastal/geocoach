@@ -2,15 +2,15 @@ import { useEffect } from 'react'
 import { href, useRoute } from './router'
 import { useSettings } from './db/settings'
 import Home from './pages/Home'
-import Fiches from './pages/Fiches'
-import AVerifier from './pages/AVerifier'
-import Reglages from './pages/Reglages'
+import Countries from './pages/Countries'
+import ToCheck from './pages/ToCheck'
+import SettingsPage from './pages/SettingsPage'
 
 const NAV: { path: string; label: string }[] = [
   { path: '', label: 'Coach' },
-  { path: 'fiches', label: 'Fiches' },
-  { path: 'a-verifier', label: 'À vérifier' },
-  { path: 'reglages', label: 'Réglages' },
+  { path: 'countries', label: 'Countries' },
+  { path: 'to-check', label: 'To check' },
+  { path: 'settings', label: 'Settings' },
 ]
 
 export default function App() {
@@ -21,19 +21,19 @@ export default function App() {
   useEffect(() => {
     const t = settings?.theme ?? 'auto'
     if (t === 'auto') delete document.documentElement.dataset.theme
-    else document.documentElement.dataset.theme = t === 'sombre' ? 'dark' : 'light'
+    else document.documentElement.dataset.theme = t
   }, [settings?.theme])
 
   let content
   switch (page) {
-    case 'fiches':
-      content = <Fiches iso={route[1]} />
+    case 'countries':
+      content = <Countries iso={route[1]} />
       break
-    case 'a-verifier':
-      content = <AVerifier />
+    case 'to-check':
+      content = <ToCheck />
       break
-    case 'reglages':
-      content = <Reglages />
+    case 'settings':
+      content = <SettingsPage />
       break
     default:
       content = <Home />

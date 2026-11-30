@@ -1,4 +1,4 @@
-// Base locale (IndexedDB via Dexie). Tout reste dans le navigateur de Nicolas.
+// Local database (IndexedDB via Dexie). Everything stays in Nicolas’s browser.
 import Dexie, { type EntityTable } from 'dexie'
 
 export interface Setting {
@@ -6,7 +6,7 @@ export interface Setting {
   value: unknown
 }
 
-/** Note « Signaler une erreur » / élément à vérifier avec le coach. */
+/** "Report a mistake" note / item to check with the coach. */
 export interface Report {
   id?: number
   createdAt: number
@@ -15,20 +15,20 @@ export interface Report {
   done: boolean
 }
 
-/** Carte de répétition espacée (SM-2 simplifié, SPEC §6). */
+/** Spaced repetition card (simplified SM-2, SPEC §6). */
 export interface Card {
   id: string
   kind: string
   front: string
   back: string
-  /** Réponses possibles pour le QCM (dont la bonne). */
+  /** Multiple-choice options (including the right one). */
   choices?: string[]
   countryIso?: string
   clusterId?: string
   module?: string
-  origin: 'contenu' | 'erreur'
+  origin: 'content' | 'mistake'
   ease: number
-  /** Intervalle en jours (0 = jamais vue). */
+  /** Interval in days (0 = never seen). */
   interval: number
   due: number
   reps: number
@@ -37,7 +37,7 @@ export interface Card {
   lastReviewedAt?: number
 }
 
-/** Une réponse donnée dans un exercice ou un round importé. */
+/** One answer given in a drill or an imported round. */
 export interface Attempt {
   id?: number
   at: number
@@ -78,7 +78,7 @@ export interface Round {
   note?: string
 }
 
-/** Temps d'entraînement par jour (AAAA-MM-JJ). */
+/** Training time per day (YYYY-MM-DD). */
 export interface DayLog {
   date: string
   seconds: number

@@ -1,7 +1,7 @@
 # GeoCoach — spécification
 
 Une seule application web pour apprendre GeoGuessr, pensée comme un entonnoir : **bon continent → bon pays → bonne région**.
-Utilisateur unique : Nicolas (pseudo GeoGuessr « Cannakiwi »). Interface en **français**.
+Utilisateur unique : Nicolas (pseudo GeoGuessr « Cannakiwi »). Interface et contenu en **anglais** (décision du 30/11/2026 : Nicolas fait ses recherches en anglais).
 Objectif : passer de 13 769 de moyenne sur A Community World (No Move, baseline du 30/11/2026) au rang Master en Duels classés.
 
 ---
@@ -36,7 +36,7 @@ Objectif : passer de 13 769 de moyenne sur A Community World (No Move, baseline 
 
 Ces fichiers sont la source de vérité du contenu. L'app ne doit pas inventer de faits : tout indice affiché vient de ces fichiers ou des notes de l'utilisateur. Un bouton « Signaler une erreur » sur chaque fiche ajoute une note dans une liste à revoir.
 
-Ajouter à `countries.json` à l'import : un champ `iso2` (à dériver du nom) et `continent` normalisé parmi : Europe, Asie, Moyen-Orient, Afrique, Amérique du Nord, Amérique centrale & Caraïbes, Amérique du Sud, Océanie. (Le champ `region` actuel regroupe Asie+Moyen-Orient et toutes les Amériques : à découper.)
+Ajouter à `countries.json` à l'import : un champ `iso2` (à dériver du nom) et `continent` normalisé parmi : Europe, Asia, Middle East, Africa, North America, Central America & Caribbean, South America, Oceania. (Le champ `region` actuel regroupe Asie+Moyen-Orient et toutes les Amériques : à découper.)
 
 ## 4. Le programme (curriculum)
 

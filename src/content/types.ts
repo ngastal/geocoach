@@ -1,18 +1,18 @@
 export const CONTINENTS = [
   'Europe',
-  'Asie',
-  'Moyen-Orient',
-  'Afrique',
-  'Amérique du Nord',
-  'Amérique centrale & Caraïbes',
-  'Amérique du Sud',
-  'Océanie',
+  'Asia',
+  'Middle East',
+  'Africa',
+  'North America',
+  'Central America & Caribbean',
+  'South America',
+  'Oceania',
 ] as const
 
 export type Continent = (typeof CONTINENTS)[number]
 export type Tier = 'Core' | 'Regular' | 'Rare'
 
-/** Une ligne de data/countries.json, telle quelle. */
+/** One row of data/countries.json, as is. */
 export interface RawCountry {
   country: string
   region: string
@@ -25,13 +25,12 @@ export interface RawCountry {
   confused_with: string
 }
 
-/** Fiche pays enrichie par l'app (iso2, nom français, continent normalisé). */
+/** Country sheet enriched by the app (iso2, normalized continent). */
 export interface Country extends RawCountry {
   iso2: string
-  nameFr: string
   continent: Continent
   plonkitUrl: string
-  /** Pays de `confused_with` reconnus (codes iso2). */
+  /** Recognized countries from `confused_with` (iso2 codes). */
   confusedIso: string[]
 }
 
@@ -51,7 +50,7 @@ export interface ScriptFamily {
 export interface Level1 {
   version: string
   note: string
-  drivingLeft: Record<string, string[] | string> & { rule: string; pieges: string[] }
+  drivingLeft: Record<string, string[] | string> & { rule: string; traps: string[] }
   scripts: ScriptFamily[]
   lineZones: { pattern: string; where: string }[]
   stopWords: { word: string; where: string }[]

@@ -1,11 +1,13 @@
-// Chargement et normalisation des 3 fichiers de data/ (source de vérité du contenu).
+// Loads and normalizes the data files (single source of truth for content).
+// countries.json is used as is; level1 and clusters come from their English
+// translations in data/en/ (French originals kept untouched in data/).
 import rawCountries from '../../data/countries.json'
-import rawLevel1 from '../../data/level1.json'
-import rawClusters from '../../data/clusters.json'
+import rawLevel1 from '../../data/en/level1.json'
+import rawClusters from '../../data/en/clusters.json'
 import { COUNTRY_META, CONTINENT_ASSUMPTIONS } from './countryMeta'
 import { CONTINENTS, type Cluster, type Continent, type Country, type Level1, type RawCountry } from './types'
 
-/** minuscules, sans accents, sans parenthèses, espaces normalisés. */
+/** lowercase, no accents, no parentheses, normalized spaces. */
 export function normName(s: string): string {
   return s
     .replace(/\(.*?\)/g, '')
@@ -34,7 +36,6 @@ export const countries: Country[] = (rawCountries as RawCountry[]).map((c) => {
   return {
     ...c,
     iso2: meta?.iso2 ?? '??',
-    nameFr: meta?.fr ?? c.country,
     continent: (meta?.continent ?? 'Europe') as Continent,
     plonkitUrl: `https://www.plonkit.net/${plonkitSlug(c.country)}`,
     confusedIso: [],
@@ -46,19 +47,18 @@ export const byIso = new Map<string, Country>(countries.map((c) => [c.iso2, c]))
 const byName = new Map<string, Country>()
 for (const c of countries) {
   byName.set(normName(c.country), c)
-  byName.set(normName(c.nameFr), c)
   for (const a of COUNTRY_META[c.country]?.aliases ?? []) byName.set(normName(a), c)
 }
 
-/** Retrouve une fiche pays depuis un nom français ou anglais (parenthèses ignorées). */
+/** Finds a country sheet from its name or an alias (parentheses ignored). */
 export function findCountry(name: string): Country | undefined {
   return byName.get(normName(name))
 }
 
-/** Découpe « A / B » ou « A, B » et retrouve chaque pays reconnu. */
+/** Splits "A / B", "A, B" or "A or B" and returns every recognized country. */
 export function findCountries(text: string): Country[] {
   const out: Country[] = []
-  for (const part of text.replace(/\(.*?\)/g, '').split(/\s*(?:\/|,|\+| ou )\s*/)) {
+  for (const part of text.replace(/\(.*?\)/g, '').split(/\s*(?:\/|,|\+| or )\s*/)) {
     const c = findCountry(part)
     if (c && !out.includes(c)) out.push(c)
   }
@@ -88,12 +88,12 @@ export interface ContentIssue {
 }
 
 /**
- * Liste automatique « À vérifier » : noms des fichiers data sans fiche pays,
- * choix de continent à confirmer. Rien n'est inventé : on signale seulement.
+ * Automatic "To check" list: names in the data files with no country sheet,
+ * continent choices to confirm. Nothing is invented: we only flag.
  */
 export function contentIssues(): ContentIssue[] {
   const issues: ContentIssue[] = []
-  for (const m of missing) issues.push({ source: 'countries.json', text: `« ${m} » : pas de code pays / continent connu.` })
+  for (const m of missing) issues.push({ source: 'countries.json', text: `"${m}": no known country code / continent.` })
 
   const seen = new Set<string>()
   const check = (source: string, name: string) => {
@@ -101,16 +101,15 @@ export function contentIssues(): ContentIssue[] {
     if (seen.has(key)) return
     seen.add(key)
     if (findCountries(name).length === 0)
-      issues.push({ source, text: `« ${name} » n'a pas de fiche dans countries.json : fiche À compléter.` })
+      issues.push({ source, text: `"${name}" has no sheet in countries.json: sheet to be completed.` })
   }
   for (const cl of clusters) for (const m of cl.members) check(`clusters.json (${cl.name})`, m)
   for (const [k, v] of Object.entries(level1.drivingLeft))
-    if (Array.isArray(v) && k !== 'pieges') for (const n of v) check('level1.json (conduite à gauche)', n)
-  for (const o of level1.oneLook) check('level1.json (un seul regard)', o.country)
+    if (Array.isArray(v) && k !== 'traps') for (const n of v) check('level1.json (left-hand traffic)', n)
+  for (const o of level1.oneLook) check('level1.json (one look)', o.country)
 
   for (const a of CONTINENT_ASSUMPTIONS) {
-    const c = byIso.get(a.iso2)
-    if (c) issues.push({ source: 'Continent normalisé', text: a.note })
+    if (byIso.has(a.iso2)) issues.push({ source: 'Normalized continent', text: a.note })
   }
   return issues
 }

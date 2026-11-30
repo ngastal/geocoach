@@ -3,7 +3,7 @@
 Tu construis **GeoCoach**, l'app d'entraînement GeoGuessr de Nicolas. Lis `SPEC.md` en entier avant d'écrire du code : c'est la référence. Ce fichier donne les règles de travail.
 
 ## Utilisateur
-- Nicolas, francophone, pas développeur. Interface 100 % en français. Explique ce que tu fais en phrases courtes, sans jargon.
+- Nicolas, francophone, pas développeur. **L'app est 100 % en anglais** (interface, indices, noms de pays) car il fait toutes ses recherches en anglais (décision du 30/11/2026). Dans le chat, on lui parle en français, sauf s'il passe à l'anglais. Explique ce que tu fais en phrases courtes, sans jargon.
 - Il veut apprendre vite : chaque écran doit mener à une action d'entraînement en un clic.
 
 ## Stack imposée
@@ -16,7 +16,8 @@ Tu construis **GeoCoach**, l'app d'entraînement GeoGuessr de Nicolas. Lis `SPEC
 - Déploiement : GitHub Pages via GitHub Actions (`base` Vite réglé sur le nom du dépôt).
 
 ## Règles de contenu
-- Tout fait géographique affiché vient de `data/*.json` ou des notes de Nicolas. N'invente aucun indice. S'il manque une info, affiche « À compléter » et ajoute-la à la liste « À vérifier ».
+- Tout fait géographique affiché vient de `data/*.json` ou des notes de Nicolas. N'invente aucun indice. S'il manque une info, affiche « To be completed » et ajoute-la à la liste « To check ».
+- L'app lit `data/countries.json` (déjà en anglais) et les traductions anglaises `data/en/level1.json` et `data/en/clusters.json`. Les originaux français `data/level1.json` et `data/clusters.json` restent la version relue par le coach : toute modification d'un original doit être reportée dans sa traduction (un test vérifie qu'elles ont la même structure).
 - Plonk It : liens externes uniquement (`https://www.plonkit.net/<pays>`), jamais d'image ou de texte copié.
 - Street View : mode No Move strict (pas de déplacement : `clickToGo: false`, `linksControl: false`, `addressControl: false`, `showRoadLabels: false`, pas de plein écran Google, pas de lien vers Google Maps pendant la question). Rotation et zoom autorisés.
 - Couverture officielle uniquement : garder un panorama seulement si son `copyright` contient « Google ».

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { db } from '../db/db'
 
-/** « Signaler une erreur » : ajoute une note dans la liste À vérifier. */
+/** "Report a mistake": adds a note to the To check list. */
 export default function ReportButton({ source }: { source: string }) {
   const [open, setOpen] = useState(false)
   const [text, setText] = useState('')
@@ -10,14 +10,14 @@ export default function ReportButton({ source }: { source: string }) {
   if (saved)
     return (
       <p className="muted small" role="status">
-        Merci, c’est noté dans « À vérifier ».
+        Thanks, saved to "To check".
       </p>
     )
 
   if (!open)
     return (
       <button className="btn ghost small" onClick={() => setOpen(true)}>
-        ⚑ Signaler une erreur
+        ⚑ Report a mistake
       </button>
     )
 
@@ -30,15 +30,15 @@ export default function ReportButton({ source }: { source: string }) {
   return (
     <div className="report-box">
       <label className="small" htmlFor="report-text">
-        Qu’est-ce qui ne va pas ? ({source})
+        What's wrong? ({source})
       </label>
       <textarea id="report-text" rows={3} value={text} autoFocus onChange={(e) => setText(e.target.value)} />
       <div className="row">
         <button className="btn" onClick={save} disabled={!text.trim()}>
-          Enregistrer
+          Save
         </button>
         <button className="btn ghost" onClick={() => setOpen(false)}>
-          Annuler
+          Cancel
         </button>
       </div>
     </div>

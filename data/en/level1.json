@@ -1,0 +1,167 @@
+{
+  "version": "2026-11-30",
+  "note": "Level 1 content (right continent) + level 2.1 'one look' list. Written by the coach from GeoTips, GeoHints, Boostroom and LearnableMeta; check Plonk It when in doubt. English translation of data/level1.json (French original written by the coach).",
+
+  "drivingLeft": {
+    "rule": "Everywhere else with coverage drives on the right.",
+    "Europe": ["United Kingdom", "Ireland", "Isle of Man", "Jersey", "Malta", "Cyprus"],
+    "Asia": ["Japan", "Thailand", "Malaysia", "Singapore", "Indonesia", "India", "Bangladesh", "Sri Lanka", "Nepal", "Bhutan", "Hong Kong", "Macau", "Christmas Island"],
+    "Africa": ["South Africa", "Botswana", "Namibia", "Lesotho", "Eswatini", "Kenya", "Uganda", "Tanzania"],
+    "Oceania": ["Australia", "New Zealand"],
+    "Americas": ["US Virgin Islands (US cars, left-hand traffic)", "Bermuda", "Falkland Islands"],
+    "traps": [
+      "The Philippines, Cambodia, Laos, Vietnam, South Korea and Taiwan drive on the RIGHT even though their neighbors drive on the left.",
+      "Rwanda drives on the right in the middle of left-driving East Africa."
+    ]
+  },
+
+  "scripts": [
+    {"family": "Cyrillic", "countries": ["Russia", "Ukraine", "Bulgaria", "Serbia", "North Macedonia", "Montenegro", "Bosnia", "Kazakhstan", "Kyrgyzstan", "Mongolia"],
+     "samples": [
+      {"text": "улица Ленина · въезд", "lang": "Russian", "country": "Russia", "tell": "ы, э, ъ = Russian (no і ї є)"},
+      {"text": "вулиця Шевченка · Київ", "lang": "Ukrainian", "country": "Ukraine", "tell": "і, ї, є, ґ = Ukrainian"},
+      {"text": "ул. Витоша · България", "lang": "Bulgarian", "country": "Bulgaria", "tell": "ъ very common in the middle of words, no ы or э; Latin names on most signs"},
+      {"text": "Улица Ђорђа · Београд", "lang": "Serbian", "country": "Serbia", "tell": "ђ ћ џ љ њ ј; Latin often alongside"},
+      {"text": "Скопје · Ѓорче Петров", "lang": "Macedonian", "country": "North Macedonia", "tell": "ѓ ќ ѕ ј"},
+      {"text": "Абай көшесі · Қазақстан", "lang": "Kazakh", "country": "Kazakhstan", "tell": "ә ғ қ ң ө ұ ү һ і"},
+      {"text": "Чүй көчөсү · Кыргызстан", "lang": "Kyrgyz", "country": "Kyrgyzstan", "tell": "ң ө ү without ә ғ қ"},
+      {"text": "Улаанбаатар · гудамж", "lang": "Mongolian", "country": "Mongolia", "tell": "ө ү and many doubled vowels (аа, уу)"}
+     ]},
+    {"family": "Greek", "countries": ["Greece", "Cyprus"],
+     "samples": [{"text": "Οδός Αθηνάς · Αθήνα", "lang": "Greek", "country": "Greece / Cyprus", "tell": "Σ Ω Δ Λ; in Greece the Greek text is often yellow and the Latin text white"}]},
+    {"family": "Georgian", "countries": ["Georgia"],
+     "samples": [{"text": "თბილისი · ქუჩა", "lang": "Georgian", "country": "Georgia", "tell": "round, looped letters, no capitals"}]},
+    {"family": "Arabic", "countries": ["Jordan", "United Arab Emirates", "Qatar", "Oman", "Palestine", "Lebanon", "Tunisia"],
+     "samples": [{"text": "شارع الملك · STOP", "lang": "Arabic", "country": "Gulf / Levant / Tunisia", "tell": "2nd language: English = Gulf/Jordan, French = Tunisia/Lebanon"}]},
+    {"family": "Hebrew", "countries": ["Israel"],
+     "samples": [{"text": "רחוב הרצל", "lang": "Hebrew", "country": "Israel", "tell": "square letters, often with Arabic and English"}]},
+    {"family": "Brahmic (South Asia)", "countries": ["India", "Nepal", "Bangladesh", "Sri Lanka", "Bhutan"],
+     "samples": [
+      {"text": "सड़क · नई दिल्ली", "lang": "Hindi (Devanagari)", "country": "India", "tell": "horizontal bar along the top of the letters"},
+      {"text": "काठमाडौं", "lang": "Nepali (Devanagari)", "country": "Nepal", "tell": "same script as Hindi: rely on the landscape and the camera"},
+      {"text": "ঢাকা · রাস্তা", "lang": "Bengali", "country": "Bangladesh", "tell": "top bar + triangular shapes"},
+      {"text": "කොළඹ", "lang": "Sinhala", "country": "Sri Lanka", "tell": "very round, looped letters, often with Tamil"},
+      {"text": "சாலை", "lang": "Tamil", "country": "Sri Lanka (or southern India)", "tell": "angles and loops, no top bar"},
+      {"text": "ཐིམ་ཕུ", "lang": "Dzongkha (Tibetan)", "country": "Bhutan", "tell": "dots (tsheg) between syllables"}
+     ]},
+    {"family": "Mainland Southeast Asia", "countries": ["Thailand", "Laos", "Cambodia"],
+     "samples": [
+      {"text": "ถนน · กรุงเทพ", "lang": "Thai", "country": "Thailand", "tell": "small loops at the head of letters, dense script"},
+      {"text": "ຖະໜົນ · ວຽງຈັນ", "lang": "Lao", "country": "Laos", "tell": "rounder and airier than Thai, few loops at the head"},
+      {"text": "ផ្លូវ · ភ្នំពេញ", "lang": "Khmer", "country": "Cambodia", "tell": "signs hanging below the line, 'busy' look"}
+     ]},
+    {"family": "East Asia", "countries": ["Japan", "South Korea", "Taiwan", "Hong Kong", "Macau"],
+     "samples": [
+      {"text": "東京 · とまれ", "lang": "Japanese", "country": "Japan", "tell": "kanji + kana (curvy ひらがな, angular カタカナ)"},
+      {"text": "서울 · 도로", "lang": "Korean", "country": "South Korea", "tell": "circles and bars (Hangul)"},
+      {"text": "台北 · 道路", "lang": "Traditional Chinese", "country": "Taiwan", "tell": "Chinese characters only, no kana"},
+      {"text": "彌敦道 Nathan Road", "lang": "Chinese + English", "country": "Hong Kong", "tell": "Traditional Chinese + English, left-hand traffic"},
+      {"text": "Avenida · 大馬路", "lang": "Chinese + Portuguese", "country": "Macau", "tell": "'Spanish-looking' text in Asia is Portuguese = Macau"}
+     ]},
+    {"family": "Latin with distinctive marks", "countries": ["Europe", "Americas", "Island Southeast Asia", "Africa"],
+     "samples": [
+      {"text": "ulica · Łódź · Żywiec", "lang": "Polish", "country": "Poland", "tell": "ł ż ś ą ę"},
+      {"text": "náměstí · Příbram", "lang": "Czech", "country": "Czechia", "tell": "ř ů ě"},
+      {"text": "námestie · Ľubietová", "lang": "Slovak", "country": "Slovakia", "tell": "ľ ĺ ô ä"},
+      {"text": "utca · Győr · Hódmezővásárhely", "lang": "Hungarian", "country": "Hungary", "tell": "ő ű, very long words"},
+      {"text": "strada · Brașov · Timișoara", "lang": "Romanian", "country": "Romania", "tell": "ș ț ă î â"},
+      {"text": "sokak · Şanlıurfa · DUR", "lang": "Turkish", "country": "Turkey", "tell": "dotless ı, ğ ş İ"},
+      {"text": "gatvė · Šiauliai · Kėdainiai", "lang": "Lithuanian", "country": "Lithuania", "tell": "ė į ų ū"},
+      {"text": "iela · Rīga · Jūrmala", "lang": "Latvian", "country": "Latvia", "tell": "vowels with macrons (ā ē ī ū) + ķ ļ ņ ģ"},
+      {"text": "tänav · Põltsamaa", "lang": "Estonian", "country": "Estonia", "tell": "õ"},
+      {"text": "katu · tie · Jyväskylä", "lang": "Finnish", "country": "Finland", "tell": "ä ö, doubled vowels, very long words"},
+      {"text": "gatan · vägen · Göteborg", "lang": "Swedish", "country": "Sweden", "tell": "å ä ö"},
+      {"text": "vei · gate · Tromsø", "lang": "Norwegian", "country": "Norway", "tell": "æ ø å"},
+      {"text": "vej · Køge", "lang": "Danish", "country": "Denmark", "tell": "æ ø å, street names ending in -vej"},
+      {"text": "Reykjavík · Þingvellir", "lang": "Icelandic", "country": "Iceland", "tell": "þ ð"},
+      {"text": "Fuglafjørður · Tórshavn", "lang": "Faroese", "country": "Faroe Islands", "tell": "ð + ø"},
+      {"text": "ulica · Čakovec · Đakovo", "lang": "Croatian", "country": "Croatia", "tell": "č ć đ š ž"},
+      {"text": "cesta · Šola · Ljubljana", "lang": "Slovenian", "country": "Slovenia", "tell": "č š ž but never ć or đ"},
+      {"text": "rruga · Shkodër · Durrës", "lang": "Albanian", "country": "Albania / Kosovo", "tell": "ë ç, 'rr'"},
+      {"text": "Triq · Ħamrun · Żebbuġ", "lang": "Maltese", "country": "Malta", "tell": "ħ ġ ż"},
+      {"text": "rua · São João · Conceição", "lang": "Portuguese", "country": "Portugal / Brazil", "tell": "ã õ ç"},
+      {"text": "calle · España · PARE", "lang": "Spanish", "country": "Spain / Latin America", "tell": "ñ; look at the lines to decide between Spain and the Americas"},
+      {"text": "đường · Hà Nội · Phường", "lang": "Vietnamese", "country": "Vietnam", "tell": "stacked accents, đ"},
+      {"text": "Jl. Sudirman · Gang", "lang": "Indonesian", "country": "Indonesia", "tell": "Jl. = jalan; Indomaret, cigarette banners"},
+      {"text": "Jalan · BERHENTI", "lang": "Malay", "country": "Malaysia", "tell": "BERHENTI on the stop sign"},
+      {"text": "Barangay · Brgy.", "lang": "Filipino / English", "country": "Philippines", "tell": "Brgy. = barangay, lots of English"}
+     ]}
+  ],
+
+  "lineZones": [
+    {"pattern": "Yellow center line, white edges", "where": "All of the Americas except Chile; also South Korea, Taiwan, Thailand, Cambodia, Kenya"},
+    {"pattern": "White center line in South America", "where": "Chile (yellow only in the far south)"},
+    {"pattern": "All white", "where": "Almost all of Europe, Russia, Malaysia, most of Indonesia, Australia"},
+    {"pattern": "Yellow center line in Europe", "where": "Norway (Finland: old markings being phased out)"},
+    {"pattern": "Yellow edges + white center", "where": "Southern Africa (South Africa, Botswana, Lesotho, Eswatini), Israel, Jordan, UAE, Hong Kong, Singapore"},
+    {"pattern": "Yellow no-overtaking line next to the white center line", "where": "New Zealand"},
+    {"pattern": "Japan", "where": "white, with a yellow center where overtaking is prohibited"}
+  ],
+
+  "stopWords": [
+    {"word": "STOP", "where": "Europe (including Spain, Portugal, Greece), Russia, Africa, USA, Canada outside Quebec, Australia, Indonesia, Philippines, Middle East (often with Arabic)"},
+    {"word": "ALTO", "where": "Mexico, Guatemala, Costa Rica"},
+    {"word": "PARE", "where": "Brazil, Colombia, Ecuador, Peru, Bolivia, Chile, Argentina, Uruguay, Paraguay, Dominican Republic, Puerto Rico"},
+    {"word": "ARRÊT", "where": "Quebec only"},
+    {"word": "DUR", "where": "Turkey"},
+    {"word": "BERHENTI", "where": "Malaysia"},
+    {"word": "止まれ (red triangle pointing down)", "where": "Japan"},
+    {"word": "หยุด", "where": "Thailand"}
+  ],
+
+  "sun": {
+    "rule": "Outside the tropics, sun to the south = northern hemisphere; sun to the north = southern hemisphere.",
+    "warning": "Between roughly 23° N and 23° S, the sun's direction depends on the season: do NOT use it (Colombia → Canary Islands mistake on Nov 30).",
+    "tip": "Very short shadows at noon = close to the equator."
+  },
+
+  "biomes": [
+    {"name": "Humid tropical (palms, banana trees, dense vegetation, red soil)", "where": "Southeast Asia, Central America, northern South America, West and East Africa, Brazil"},
+    {"name": "Desert / rocky semi-arid", "where": "Gulf (Oman, UAE, Qatar), Jordan, northern Chile, western Australia, Namibia, Botswana, South African Karoo, northern Mexico"},
+    {"name": "Mediterranean (olive trees, pines, scrubland, tiled roofs)", "where": "Spain, Portugal, Italy, Greece, western Turkey, Croatia, Tunisia, Malta, Cyprus, central Chile"},
+    {"name": "Boreal forest (pines, birches, flat, lakes)", "where": "Russia, Finland, Sweden, Norway, Baltic states, Canada"},
+    {"name": "Steppe (short grass, very flat, empty)", "where": "Kazakhstan, Mongolia, southern Russia, Argentine Pampas"},
+    {"name": "Eucalyptus + red soil", "where": "Australia (eucalyptus also planted in Portugal, Spain, Brazil, South Africa, Uruguay)"},
+    {"name": "Alpine mountains + chalets", "where": "Switzerland, Austria, northern Italy, France (Alps), Slovenia, Liechtenstein"}
+  ],
+
+  "camera": [
+    {"name": "Gen 2", "tell": "pale halo in the sky, big circular blur over the car", "where": "rural Canada, Isle of Man, Jersey, Macau, Azores, parts of South Africa, Monaco, Korea (Seoul, Busan)"},
+    {"name": "Gen 3", "tell": "dull colors, greyish sky", "where": "standard in Ukraine, Russia, much of Asia, Africa, South America"},
+    {"name": "Gen 4", "tell": "sharpest image; blue car visible in Europe and the Americas", "where": "Germany (all car coverage), Western Europe, USA, Brazil"},
+    {"name": "Low camera", "tell": "cars and guardrails look tall, horizon blocked", "where": "Switzerland, Liechtenstein, Sri Lanka (Gen 4)"},
+    {"name": "Smallcam", "tell": "portable camera since 2025, big circular blur with a small bump at the front", "where": "Austria, Spain, Finland, Brazil, parts of the USA; recent India, Vietnam, Nepal"},
+    {"name": "Badcam", "tell": "low resolution, wide blur", "where": "old India, Nigeria, Cambodia, Lebanon, Ecuador; Paraguay (2025)"}
+  ],
+
+  "oneLook": [
+    {"tell": "Snorkel on the Google car + a Toyota following", "country": "Kenya"},
+    {"tell": "Car with a tent on the back", "country": "Mongolia"},
+    {"tell": "Black tape on a roof rack (older imagery)", "country": "Ghana"},
+    {"tell": "Red car, Gen 3, broken roads", "country": "Ukraine"},
+    {"tell": "Police car or SUV following the Google car", "country": "Nigeria"},
+    {"tell": "Sky-blue Gen 4 car in Southern Africa", "country": "South Africa"},
+    {"tell": "Silver pickup bed when looking down", "country": "Christmas Island"},
+    {"tell": "Yellow front and rear plates in Europe", "country": "Netherlands (or Luxembourg)"},
+    {"tell": "Yellow plates in Latin America", "country": "Colombia"},
+    {"tell": "Blue plates with white letters in Africa", "country": "Senegal"},
+    {"tell": "Red plates", "country": "Bhutan"},
+    {"tell": "Blue strip at both ends of the plate", "country": "Italy (or Albania)"},
+    {"tell": "Yellow strip on the right of the plate", "country": "Portugal"},
+    {"tell": "White bollard with a red band all the way around", "country": "Poland"},
+    {"tell": "Two orange rectangles on the front of the bollard", "country": "Czechia"},
+    {"tell": "Yellow bollards", "country": "Iceland"},
+    {"tell": "Small wooden posts half yellow half red, grass roofs", "country": "Faroe Islands"},
+    {"tell": "Reddish asphalt + Swedish signs", "country": "Åland"},
+    {"tell": "Yellow center lines in Europe", "country": "Norway"},
+    {"tell": "White center line + Spanish in South America", "country": "Chile"},
+    {"tell": "Grey cross on the back of signs", "country": "Colombia"},
+    {"tell": "ARRÊT on the stop sign", "country": "Canada (Quebec)"},
+    {"tell": "Portuguese + Chinese + left-hand traffic", "country": "Macau"},
+    {"tell": "American cars driving on the left", "country": "US Virgin Islands"},
+    {"tell": "Georgian script", "country": "Georgia"},
+    {"tell": "Hangul", "country": "South Korea"},
+    {"tell": "Bengali script", "country": "Bangladesh"},
+    {"tell": "Sinhala script", "country": "Sri Lanka"}
+  ]
+}
