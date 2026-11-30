@@ -1,0 +1,150 @@
+{
+  "version": "2026-11-30",
+  "note": "Groupes de confusion du niveau 2.3, dans l'ordre d'apprentissage (fréquence x erreurs observées chez Nicolas). Chaque discriminant est un indice qui sépare les membres. Source : countries.json.",
+  "clusters": [
+    {
+      "id": "hemisphere-sud-gauche",
+      "name": "Hémisphère sud, conduite à gauche",
+      "members": ["Australie", "Nouvelle-Zélande", "Afrique du Sud", "Botswana", "Namibie", "Lesotho", "Eswatini"],
+      "why": "Erreur Australie → Afrique du Sud (partie 1).",
+      "discriminators": [
+        {"clue": "Lignes de bord", "values": {"Australie": "blanches", "Nouvelle-Zélande": "centre blanc + ligne jaune d'interdiction de dépasser", "Afrique du Sud / Botswana / Lesotho / Eswatini": "bords JAUNES + centre blanc"}},
+        {"clue": "Bollards", "values": {"Australie": "poteaux blancs à réflecteur rouge, partout en campagne", "Afrique du Sud": "rares, plutôt bornes kilométriques"}},
+        {"clue": "Voiture / caméra", "values": {"Afrique du Sud": "Gen 4 bleu ciel ; Gen 2 en Afrique australe = Afrique du Sud", "Botswana / Lesotho / Eswatini": "Gen 3"}},
+        {"clue": "Paysage", "values": {"Australie": "eucalyptus, terre rouge à l'intérieur", "Nouvelle-Zélande": "très vert, collines, fougères", "Botswana": "plat et sec", "Lesotho": "collines rocheuses sans arbres", "Eswatini": "montagnes vertes", "Namibie": "désert, routes vides"}}
+      ]
+    },
+    {
+      "id": "golfe-maghreb",
+      "name": "Moyen-Orient et Maghreb",
+      "members": ["Oman", "Émirats arabes unis", "Qatar", "Jordanie", "Israël", "Palestine", "Liban", "Tunisie"],
+      "why": "Erreur Oman → Tunisie (partie 2).",
+      "discriminators": [
+        {"clue": "Deuxième langue des panneaux", "values": {"Golfe + Jordanie": "anglais", "Tunisie / Liban": "français", "Israël": "hébreu + arabe + anglais"}},
+        {"clue": "Lignes", "values": {"Oman / Émirats / Israël / Jordanie": "bords jaunes", "Tunisie": "blanches, bordures rouge et blanc", "Qatar": "centre jaune"}},
+        {"clue": "Paysage", "values": {"Oman": "montagnes de roche nue + désert", "Émirats / Qatar": "désert plat, sable sur la route", "Jordanie": "bâtiments en pierre blanche", "Tunisie": "côte est uniquement, oliviers"}},
+        {"clue": "Divers", "values": {"Qatar": "poteaux en T", "Oman": "camion blanc, antenne à l'avant", "Israël": "plaques jaunes", "Tunisie": "voiture qui suit"}}
+      ]
+    },
+    {
+      "id": "espagnol-ameriques",
+      "name": "Monde hispanophone (Espagne vs Amériques)",
+      "members": ["Espagne", "Mexique", "Guatemala", "Costa Rica", "Panama", "République dominicaine", "Colombie", "Équateur", "Pérou", "Bolivie", "Chili", "Argentine", "Uruguay", "Paraguay"],
+      "why": "Erreur Colombie → Canaries (partie 3).",
+      "discriminators": [
+        {"clue": "Ligne centrale", "values": {"Espagne": "BLANCHE", "Chili": "blanche (seul en Amérique du Sud)", "tous les autres": "JAUNE"}},
+        {"clue": "Mot du stop", "values": {"Espagne": "STOP", "Mexique / Guatemala / Costa Rica": "ALTO", "Amérique du Sud + Rép. dominicaine": "PARE"}},
+        {"clue": "Plaques", "values": {"Colombie": "jaunes", "Argentine / Uruguay / Paraguay / Brésil": "Mercosur (bande bleue en haut)", "Argentine ancienne": "noires"}},
+        {"clue": "Voiture", "values": {"Argentine": "voiture noire Gen 3", "Mexique": "blanche à antenne courte (bleue en Gen 4)", "Pérou / Colombie": "gris foncé en Gen 4", "Guatemala": "grise à galerie de toit", "Équateur": "blanche à antenne courte"}},
+        {"clue": "Poteaux / bollards", "values": {"Mexique": "poteaux octogonaux", "Argentine": "poteaux béton en A", "Guatemala": "base peinte en rouge", "Équateur": "petits bollards ronds à deux anneaux rouges", "Espagne": "bollard à bande noire + rectangle jaune"}}
+      ]
+    },
+    {
+      "id": "asie-sud-est",
+      "name": "Asie du Sud-Est",
+      "members": ["Thaïlande", "Cambodge", "Laos", "Vietnam", "Malaisie", "Singapour", "Indonésie", "Philippines"],
+      "why": "Erreur Macao → Malaisie et oubli du côté de conduite aux Philippines.",
+      "discriminators": [
+        {"clue": "Conduite", "values": {"à gauche": "Thaïlande, Malaisie, Singapour, Indonésie", "à droite": "Cambodge, Laos, Vietnam, Philippines"}},
+        {"clue": "Écriture", "values": {"Thaïlande": "thaï", "Laos": "lao", "Cambodge": "khmer", "Vietnam": "latin à accents empilés", "Malaisie / Indonésie": "latin (BERHENTI = Malaisie, Jl. = Indonésie)", "Philippines": "anglais / filipino"}},
+        {"clue": "Plaques", "values": {"Malaisie / Singapour": "noires à lettres blanches", "Indonésie": "noires en 3 parties", "Thaïlande": "blanches", "Laos": "jaunes"}},
+        {"clue": "Lignes", "values": {"Thaïlande / Cambodge / Vietnam": "centre jaune", "Malaisie": "tout blanc + bordures noir et blanc", "Indonésie": "blanc, centre orange sur les images récentes", "Philippines": "souvent routes en béton"}}
+      ]
+    },
+    {
+      "id": "europe-ouest",
+      "name": "Europe de l'Ouest",
+      "members": ["France", "Belgique", "Luxembourg", "Suisse", "Espagne", "Portugal", "Italie"],
+      "why": "Groupe très fréquent ; Bretagne placée au centre (partie 3).",
+      "discriminators": [
+        {"clue": "Plaques", "values": {"Italie": "bandes bleues des deux côtés", "Portugal": "bande jaune à droite", "Luxembourg": "jaunes", "Belgique": "caractères rouges, format 1-ABC-123", "Suisse": "blanches avec écusson"}},
+        {"clue": "Bollards", "values": {"France": "grand bollard blanc à réflecteur rouge", "Espagne": "bande noire + rectangle jaune", "Belgique": "blancs simples", "Luxembourg": "rectangle blanc, deux points au dos"}},
+        {"clue": "Lignes", "values": {"France": "tirets de bord longs, tirets en losange", "Belgique": "lignes en pointillés serrés"}},
+        {"clue": "Divers", "values": {"France": "poteaux en bois à petite étiquette bleue ; Bretagne = granit, ardoise, bocage", "Portugal": "poteaux béton 'échelle' effilés", "Suisse": "caméra basse"}}
+      ]
+    },
+    {
+      "id": "europe-centrale",
+      "name": "Europe centrale",
+      "members": ["Allemagne", "Autriche", "Suisse", "Tchéquie", "Slovaquie", "Pologne", "Hongrie", "Slovénie"],
+      "why": "Erreur Suisse → Autriche (partie 2).",
+      "discriminators": [
+        {"clue": "Bollards", "values": {"Autriche": "tête noire, réflecteur rouge devant, gris derrière", "Slovénie": "tête noire, rouge devant, blanc derrière", "Hongrie": "rouge devant, blanc derrière", "Tchéquie": "deux rectangles orange devant", "Slovaquie": "segment noir à réflecteur blanc ou orange", "Pologne": "bande rouge sur tout le tour"}},
+        {"clue": "Caméra", "values": {"Suisse": "caméra basse", "Allemagne": "tout en Gen 4, voiture bleue floutée, maisons floutées"}},
+        {"clue": "Langue", "values": {"Pologne": "ł ż ś", "Tchéquie": "ř ů ě", "Slovaquie": "ľ ô ä", "Hongrie": "ő ű, 'utca'", "Slovénie": "č š ž sans ć"}},
+        {"clue": "Divers", "values": {"Tchéquie / Slovaquie / Hongrie": "antenne scotchée", "Pologne": "panneaux d'entrée avec contour de la ville, croix au bord des routes", "Allemagne": "panneaux de ville jaunes à bord noir"}}
+      ]
+    },
+    {
+      "id": "nordiques-baltes",
+      "name": "Pays nordiques et baltes",
+      "members": ["Norvège", "Suède", "Finlande", "Danemark", "Estonie", "Lettonie", "Lituanie", "Islande"],
+      "why": "Erreur Lituanie → Roumanie (partie 3).",
+      "discriminators": [
+        {"clue": "Lignes", "values": {"Norvège": "centre jaune", "Suède / Danemark": "tirets de bord courts", "pays baltes": "tout blanc, beaucoup de routes en gravier"}},
+        {"clue": "Bollards", "values": {"Suède": "blanc, rectangle noir contenant un rectangle blanc", "Finlande": "idem + piquets à neige", "Lettonie": "rectangle jaune ou blanc, deux points au dos", "Lituanie": "orange d'un côté, blanc de l'autre", "Estonie": "massifs, aspect 3D", "Islande": "jaunes"}},
+        {"clue": "Langue", "values": {"Norvège / Danemark": "æ ø å", "Suède": "å ä ö", "Finlande": "ä ö, voyelles doublées", "Estonie": "õ", "Lettonie": "ā ē ī ķ", "Lituanie": "ė į ų", "Islande": "þ ð"}},
+        {"clue": "Paysage", "values": {"pays baltes": "très plat + forêts (≠ Roumanie vallonnée)", "Norvège": "fjords, montagnes", "Danemark": "terres agricoles plates", "Islande": "aucun arbre"}}
+      ]
+    },
+    {
+      "id": "balkans-turquie",
+      "name": "Balkans, Grèce, Turquie",
+      "members": ["Croatie", "Bosnie-Herzégovine", "Serbie", "Monténégro", "Kosovo", "Albanie", "Macédoine du Nord", "Grèce", "Bulgarie", "Roumanie", "Turquie"],
+      "why": "Turquie mal régionalisée deux fois.",
+      "discriminators": [
+        {"clue": "Écriture", "values": {"Croatie": "latin č ć đ", "Serbie / Monténégro / Bosnie": "cyrillique + latin", "Macédoine du Nord": "cyrillique ѓ ќ ј", "Bulgarie": "cyrillique, noms latins", "Grèce": "grec + latin", "Albanie / Kosovo": "ë ç", "Roumanie": "ș ț", "Turquie": "ı ğ ş, DUR"}},
+        {"clue": "Plaques", "values": {"Turquie": "bande bleue TR à gauche (ressemble à une plaque UE)", "Albanie": "bandes bleues des deux côtés"}},
+        {"clue": "Bollards", "values": {"Turquie": "blanc à rectangle rouge, rien au dos", "Grèce / Macédoine du Nord": "noir et blanc, carré rouge d'un côté", "Monténégro": "tête noire + rectangle rouge", "Croatie": "rectangle noir", "Serbie": "réflecteur rouge décentré"}},
+        {"clue": "Divers", "values": {"Turquie": "minarets, taxis jaunes ; plaine + montagnes au sud = Konya", "Albanie": "terre rouge, bunkers", "Roumanie": "Dacia, poteaux béton à étiquette jaune", "Bulgarie": "taxis jaunes à damier", "Grèce": "petits autels au bord des routes"}}
+      ]
+    },
+    {
+      "id": "cyrillique-est",
+      "name": "Grand Est cyrillique",
+      "members": ["Russie", "Ukraine", "Kazakhstan", "Kirghizistan", "Mongolie"],
+      "why": "Très fréquent en classé (Russie), lettres faciles à confondre.",
+      "discriminators": [
+        {"clue": "Lettres", "values": {"Ukraine": "і ї є ґ", "Russie": "ы э ъ", "Kazakhstan": "ә ғ қ ң ұ", "Kirghizistan": "ң ө ү", "Mongolie": "ө ү + voyelles doublées"}},
+        {"clue": "Voiture", "values": {"Ukraine": "rouge (Gen 3)", "Russie": "noire, longue antenne", "Kazakhstan": "camion Gen 4 peu flouté", "Kirghizistan": "argentée à quatre barres", "Mongolie": "tente à l'arrière / tuba"}},
+        {"clue": "Paysage", "values": {"Kazakhstan / Mongolie": "steppe vide", "Kirghizistan": "montagnes", "Russie / Ukraine": "forêts, troncs peints en blanc"}}
+      ]
+    },
+    {
+      "id": "asie-sud",
+      "name": "Asie du Sud",
+      "members": ["Inde", "Bangladesh", "Sri Lanka", "Népal", "Bhoutan"],
+      "why": "Hésitation Inde/Bangladesh (partie 2).",
+      "discriminators": [
+        {"clue": "Écriture", "values": {"Inde": "hindi + écritures régionales", "Bangladesh": "bengali", "Sri Lanka": "cingalais + tamoul", "Népal": "népali (devanagari)", "Bhoutan": "dzongkha + anglais"}},
+        {"clue": "Caméra", "values": {"Inde": "ancien : énorme flou basse qualité ; récent : smallcam Gen 4", "Sri Lanka": "Gen 4 caméra basse"}},
+        {"clue": "Plaques", "values": {"Sri Lanka": "blanche devant, jaune derrière", "Bhoutan": "rouges"}},
+        {"clue": "Paysage", "values": {"Bangladesh": "plat, très vert, inondé, tuk-tuks verts", "Népal": "montagnes, terrasses"}}
+      ]
+    },
+    {
+      "id": "afrique-est-ouest",
+      "name": "Afrique de l'Est et de l'Ouest",
+      "members": ["Kenya", "Ouganda", "Rwanda", "Nigeria", "Ghana", "Sénégal"],
+      "why": "Méta voiture la plus rentable du jeu.",
+      "discriminators": [
+        {"clue": "Conduite", "values": {"Kenya / Ouganda": "à gauche", "Rwanda / Nigeria / Ghana / Sénégal": "à droite"}},
+        {"clue": "Voiture", "values": {"Kenya": "tuba + Toyota qui suit", "Nigeria": "police ou SUV qui suit", "Ghana": "scotch noir sur la barre de toit (anciennes images)"}},
+        {"clue": "Plaques", "values": {"Sénégal": "bleues", "Kenya": "longue blanche devant, courte jaune derrière", "Nigeria": "flou vert"}},
+        {"clue": "Langue / paysage", "values": {"Sénégal": "français, baobabs", "Rwanda": "collines en terrasses, Gen 4", "Ouganda": "terre rouge, autour de Kampala"}}
+      ]
+    },
+    {
+      "id": "amerique-nord-iles",
+      "name": "Amérique du Nord et îles",
+      "members": ["États-Unis", "Canada", "Mexique", "Porto Rico", "Îles Vierges américaines", "Guam", "Îles Mariannes du Nord", "Samoa américaines", "Bermudes"],
+      "why": "Gros volume de rounds.",
+      "discriminators": [
+        {"clue": "Langue", "values": {"Canada": "anglais + français ; ARRÊT = Québec", "Porto Rico": "espagnol + anglais, PARE", "Mexique": "espagnol, ALTO"}},
+        {"clue": "Unités", "values": {"États-Unis": "mph", "Canada": "km/h", "Porto Rico": "mph pour la vitesse, km pour les distances"}},
+        {"clue": "Conduite", "values": {"Îles Vierges américaines / Bermudes": "à gauche", "autres": "à droite"}},
+        {"clue": "Divers", "values": {"Canada": "Gen 2 dans le nord rural", "Guam / Mariannes / Samoa": "panneaux américains sur île tropicale"}}
+      ]
+    }
+  ]
+}

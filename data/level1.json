@@ -1,0 +1,167 @@
+{
+  "version": "2026-11-30",
+  "note": "Contenu du niveau 1 (bon continent) + liste 'un seul regard' du niveau 2.1. Rédigé par le coach à partir de GeoTips, GeoHints, Boostroom et LearnableMeta ; à vérifier sur Plonk It en cas de doute.",
+
+  "drivingLeft": {
+    "rule": "Tout le reste du monde couvert roule à droite.",
+    "Europe": ["Royaume-Uni", "Irlande", "Île de Man", "Jersey", "Malte", "Chypre"],
+    "Asie": ["Japon", "Thaïlande", "Malaisie", "Singapour", "Indonésie", "Inde", "Bangladesh", "Sri Lanka", "Népal", "Bhoutan", "Hong Kong", "Macao", "Île Christmas"],
+    "Afrique": ["Afrique du Sud", "Botswana", "Namibie", "Lesotho", "Eswatini", "Kenya", "Ouganda", "Tanzanie"],
+    "Océanie": ["Australie", "Nouvelle-Zélande"],
+    "Amériques": ["Îles Vierges américaines (voitures US, conduite à gauche)", "Bermudes", "Malouines"],
+    "pieges": [
+      "Philippines, Cambodge, Laos, Vietnam, Corée du Sud, Taïwan roulent à DROITE alors que leurs voisins roulent à gauche.",
+      "Rwanda roule à droite au milieu de l'Afrique de l'Est qui roule à gauche."
+    ]
+  },
+
+  "scripts": [
+    {"family": "Cyrillique", "countries": ["Russie", "Ukraine", "Bulgarie", "Serbie", "Macédoine du Nord", "Monténégro", "Bosnie", "Kazakhstan", "Kirghizistan", "Mongolie"],
+     "samples": [
+      {"text": "улица Ленина · въезд", "lang": "russe", "country": "Russie", "tell": "ы, э, ъ = russe (pas d'і ї є)"},
+      {"text": "вулиця Шевченка · Київ", "lang": "ukrainien", "country": "Ukraine", "tell": "і, ї, є, ґ = ukrainien"},
+      {"text": "ул. Витоша · България", "lang": "bulgare", "country": "Bulgarie", "tell": "ъ très fréquent au milieu des mots, pas de ы ni э ; noms latins sur la plupart des panneaux"},
+      {"text": "Улица Ђорђа · Београд", "lang": "serbe", "country": "Serbie", "tell": "ђ ћ џ љ њ ј ; latin souvent à côté"},
+      {"text": "Скопје · Ѓорче Петров", "lang": "macédonien", "country": "Macédoine du Nord", "tell": "ѓ ќ ѕ ј"},
+      {"text": "Абай көшесі · Қазақстан", "lang": "kazakh", "country": "Kazakhstan", "tell": "ә ғ қ ң ө ұ ү һ і"},
+      {"text": "Чүй көчөсү · Кыргызстан", "lang": "kirghiz", "country": "Kirghizistan", "tell": "ң ө ү sans ә ғ қ"},
+      {"text": "Улаанбаатар · гудамж", "lang": "mongol", "country": "Mongolie", "tell": "ө ү et beaucoup de voyelles doublées (аа, уу)"}
+     ]},
+    {"family": "Grec", "countries": ["Grèce", "Chypre"],
+     "samples": [{"text": "Οδός Αθηνάς · Αθήνα", "lang": "grec", "country": "Grèce / Chypre", "tell": "Σ Ω Δ Λ ; en Grèce le grec est souvent en jaune et le latin en blanc"}]},
+    {"family": "Géorgien", "countries": ["Géorgie"],
+     "samples": [{"text": "თბილისი · ქუჩა", "lang": "géorgien", "country": "Géorgie", "tell": "lettres rondes et bouclées, pas de majuscules"}]},
+    {"family": "Arabe", "countries": ["Jordanie", "Émirats arabes unis", "Qatar", "Oman", "Palestine", "Liban", "Tunisie"],
+     "samples": [{"text": "شارع الملك · STOP", "lang": "arabe", "country": "Golfe / Levant / Tunisie", "tell": "2e langue : anglais = Golfe/Jordanie, français = Tunisie/Liban"}]},
+    {"family": "Hébreu", "countries": ["Israël"],
+     "samples": [{"text": "רחוב הרצל", "lang": "hébreu", "country": "Israël", "tell": "lettres carrées, souvent avec arabe et anglais"}]},
+    {"family": "Brahmiques (Asie du Sud)", "countries": ["Inde", "Népal", "Bangladesh", "Sri Lanka", "Bhoutan"],
+     "samples": [
+      {"text": "सड़क · नई दिल्ली", "lang": "hindi (devanagari)", "country": "Inde", "tell": "barre horizontale en haut des lettres"},
+      {"text": "काठमाडौं", "lang": "népali (devanagari)", "country": "Népal", "tell": "même écriture que le hindi : se fier au relief et à la caméra"},
+      {"text": "ঢাকা · রাস্তা", "lang": "bengali", "country": "Bangladesh", "tell": "barre en haut + formes triangulaires"},
+      {"text": "කොළඹ", "lang": "cingalais", "country": "Sri Lanka", "tell": "lettres très rondes en boucles, souvent avec du tamoul"},
+      {"text": "சாலை", "lang": "tamoul", "country": "Sri Lanka (ou sud de l'Inde)", "tell": "angles et boucles, pas de barre en haut"},
+      {"text": "ཐིམ་ཕུ", "lang": "dzongkha (tibétain)", "country": "Bhoutan", "tell": "points (tsheg) entre les syllabes"}
+     ]},
+    {"family": "Asie du Sud-Est continentale", "countries": ["Thaïlande", "Laos", "Cambodge"],
+     "samples": [
+      {"text": "ถนน · กรุงเทพ", "lang": "thaï", "country": "Thaïlande", "tell": "petites boucles en tête de lettre, écriture dense"},
+      {"text": "ຖະໜົນ · ວຽງຈັນ", "lang": "lao", "country": "Laos", "tell": "plus rond et plus aéré que le thaï, peu de boucles en tête"},
+      {"text": "ផ្លូវ · ភ្នំពេញ", "lang": "khmer", "country": "Cambodge", "tell": "signes suspendus sous la ligne, aspect 'chargé'"}
+     ]},
+    {"family": "Asie de l'Est", "countries": ["Japon", "Corée du Sud", "Taïwan", "Hong Kong", "Macao"],
+     "samples": [
+      {"text": "東京 · とまれ", "lang": "japonais", "country": "Japon", "tell": "kanji + kana (ひらがな courbes, カタカナ anguleux)"},
+      {"text": "서울 · 도로", "lang": "coréen", "country": "Corée du Sud", "tell": "cercles et barres (hangeul)"},
+      {"text": "台北 · 道路", "lang": "chinois traditionnel", "country": "Taïwan", "tell": "sinogrammes seuls, pas de kana"},
+      {"text": "彌敦道 Nathan Road", "lang": "chinois + anglais", "country": "Hong Kong", "tell": "chinois traditionnel + anglais, conduite à gauche"},
+      {"text": "Avenida · 大馬路", "lang": "chinois + portugais", "country": "Macao", "tell": "le texte 'espagnol' en Asie est du portugais = Macao"}
+     ]},
+    {"family": "Latin avec signes distinctifs", "countries": ["Europe", "Amériques", "Asie du Sud-Est insulaire", "Afrique"],
+     "samples": [
+      {"text": "ulica · Łódź · Żywiec", "lang": "polonais", "country": "Pologne", "tell": "ł ż ś ą ę"},
+      {"text": "náměstí · Příbram", "lang": "tchèque", "country": "Tchéquie", "tell": "ř ů ě"},
+      {"text": "námestie · Ľubietová", "lang": "slovaque", "country": "Slovaquie", "tell": "ľ ĺ ô ä"},
+      {"text": "utca · Győr · Hódmezővásárhely", "lang": "hongrois", "country": "Hongrie", "tell": "ő ű, mots très longs"},
+      {"text": "strada · Brașov · Timișoara", "lang": "roumain", "country": "Roumanie", "tell": "ș ț ă î â"},
+      {"text": "sokak · Şanlıurfa · DUR", "lang": "turc", "country": "Turquie", "tell": "ı sans point, ğ ş İ"},
+      {"text": "gatvė · Šiauliai · Kėdainiai", "lang": "lituanien", "country": "Lituanie", "tell": "ė į ų ū"},
+      {"text": "iela · Rīga · Jūrmala", "lang": "letton", "country": "Lettonie", "tell": "voyelles à barre (ā ē ī ū) + ķ ļ ņ ģ"},
+      {"text": "tänav · Põltsamaa", "lang": "estonien", "country": "Estonie", "tell": "õ"},
+      {"text": "katu · tie · Jyväskylä", "lang": "finnois", "country": "Finlande", "tell": "ä ö, voyelles doublées, mots très longs"},
+      {"text": "gatan · vägen · Göteborg", "lang": "suédois", "country": "Suède", "tell": "å ä ö"},
+      {"text": "vei · gate · Tromsø", "lang": "norvégien", "country": "Norvège", "tell": "æ ø å"},
+      {"text": "vej · Køge", "lang": "danois", "country": "Danemark", "tell": "æ ø å, rues en -vej"},
+      {"text": "Reykjavík · Þingvellir", "lang": "islandais", "country": "Islande", "tell": "þ ð"},
+      {"text": "Fuglafjørður · Tórshavn", "lang": "féroïen", "country": "Îles Féroé", "tell": "ð + ø"},
+      {"text": "ulica · Čakovec · Đakovo", "lang": "croate", "country": "Croatie", "tell": "č ć đ š ž"},
+      {"text": "cesta · Šola · Ljubljana", "lang": "slovène", "country": "Slovénie", "tell": "č š ž mais jamais ć ni đ"},
+      {"text": "rruga · Shkodër · Durrës", "lang": "albanais", "country": "Albanie / Kosovo", "tell": "ë ç, 'rr'"},
+      {"text": "Triq · Ħamrun · Żebbuġ", "lang": "maltais", "country": "Malte", "tell": "ħ ġ ż"},
+      {"text": "rua · São João · Conceição", "lang": "portugais", "country": "Portugal / Brésil", "tell": "ã õ ç"},
+      {"text": "calle · España · PARE", "lang": "espagnol", "country": "Espagne / Amérique latine", "tell": "ñ ; regarder les lignes pour trancher Espagne/Amériques"},
+      {"text": "đường · Hà Nội · Phường", "lang": "vietnamien", "country": "Vietnam", "tell": "accents empilés, đ"},
+      {"text": "Jl. Sudirman · Gang", "lang": "indonésien", "country": "Indonésie", "tell": "Jl. = jalan ; Indomaret, banderoles de cigarettes"},
+      {"text": "Jalan · BERHENTI", "lang": "malais", "country": "Malaisie", "tell": "BERHENTI sur le panneau stop"},
+      {"text": "Barangay · Brgy.", "lang": "filipino / anglais", "country": "Philippines", "tell": "Brgy. = barangay, beaucoup d'anglais"}
+     ]}
+  ],
+
+  "lineZones": [
+    {"pattern": "Ligne centrale jaune, bords blancs", "where": "Toutes les Amériques sauf le Chili ; aussi Corée du Sud, Taïwan, Thaïlande, Cambodge, Kenya"},
+    {"pattern": "Ligne centrale blanche en Amérique du Sud", "where": "Chili (jaune seulement dans l'extrême sud)"},
+    {"pattern": "Tout blanc", "where": "Quasi toute l'Europe, Russie, Malaisie, la plupart de l'Indonésie, Australie"},
+    {"pattern": "Ligne centrale jaune en Europe", "where": "Norvège (Finlande : ancien marquage en voie de disparition)"},
+    {"pattern": "Bords jaunes + centre blanc", "where": "Afrique australe (Afrique du Sud, Botswana, Lesotho, Eswatini), Israël, Jordanie, Émirats, Hong Kong, Singapour"},
+    {"pattern": "Ligne jaune d'interdiction de dépasser à côté du centre blanc", "where": "Nouvelle-Zélande"},
+    {"pattern": "Japon", "where": "blanc, avec centre jaune là où il est interdit de dépasser"}
+  ],
+
+  "stopWords": [
+    {"word": "STOP", "where": "Europe (y compris Espagne, Portugal, Grèce), Russie, Afrique, USA, Canada hors Québec, Australie, Indonésie, Philippines, Moyen-Orient (souvent avec l'arabe)"},
+    {"word": "ALTO", "where": "Mexique, Guatemala, Costa Rica"},
+    {"word": "PARE", "where": "Brésil, Colombie, Équateur, Pérou, Bolivie, Chili, Argentine, Uruguay, Paraguay, République dominicaine, Porto Rico"},
+    {"word": "ARRÊT", "where": "Québec uniquement"},
+    {"word": "DUR", "where": "Turquie"},
+    {"word": "BERHENTI", "where": "Malaisie"},
+    {"word": "止まれ (triangle rouge pointe en bas)", "where": "Japon"},
+    {"word": "หยุด", "where": "Thaïlande"}
+  ],
+
+  "sun": {
+    "rule": "Hors tropiques, soleil au sud = hémisphère nord ; soleil au nord = hémisphère sud.",
+    "warning": "Entre environ 23° N et 23° S, la direction du soleil dépend de la saison : NE PAS l'utiliser (erreur Colombie → Canaries du 30/11).",
+    "tip": "Ombres très courtes à midi = proche de l'équateur."
+  },
+
+  "biomes": [
+    {"name": "Tropical humide (palmiers, bananiers, végétation dense, terre rouge)", "where": "Asie du Sud-Est, Amérique centrale, nord de l'Amérique du Sud, Afrique de l'Ouest et de l'Est, Brésil"},
+    {"name": "Désert / semi-aride rocheux", "where": "Golfe (Oman, Émirats, Qatar), Jordanie, nord du Chili, ouest de l'Australie, Namibie, Botswana, Karoo sud-africain, Mexique nord"},
+    {"name": "Méditerranéen (oliviers, pins, maquis, toits de tuiles)", "where": "Espagne, Portugal, Italie, Grèce, Turquie ouest, Croatie, Tunisie, Malte, Chypre, Chili central"},
+    {"name": "Forêt boréale (pins, bouleaux, plat, lacs)", "where": "Russie, Finlande, Suède, Norvège, pays baltes, Canada"},
+    {"name": "Steppe (herbe rase, très plat, vide)", "where": "Kazakhstan, Mongolie, Russie du Sud, Pampa argentine"},
+    {"name": "Eucalyptus + terre rouge", "where": "Australie (eucalyptus aussi plantés au Portugal, Espagne, Brésil, Afrique du Sud, Uruguay)"},
+    {"name": "Montagnes alpines + chalets", "where": "Suisse, Autriche, Italie du Nord, France (Alpes), Slovénie, Liechtenstein"}
+  ],
+
+  "camera": [
+    {"name": "Gen 2", "tell": "halo pâle dans le ciel, gros flou circulaire sur la voiture", "where": "Canada rural, Île de Man, Jersey, Macao, Açores, parties de l'Afrique du Sud, Monaco, Corée (Séoul, Busan)"},
+    {"name": "Gen 3", "tell": "couleurs ternes, ciel grisâtre", "where": "standard en Ukraine, Russie, beaucoup d'Asie, d'Afrique, d'Amérique du Sud"},
+    {"name": "Gen 4", "tell": "image la plus nette ; voiture bleue visible en Europe et Amériques", "where": "Allemagne (toute la couverture voiture), Europe de l'Ouest, USA, Brésil"},
+    {"name": "Caméra basse", "tell": "voitures et glissières paraissent hautes, horizon bouché", "where": "Suisse, Liechtenstein, Sri Lanka (Gen 4)"},
+    {"name": "Smallcam", "tell": "caméra portable depuis 2025, gros flou circulaire avec petite bosse à l'avant", "where": "Autriche, Espagne, Finlande, Brésil, parties des USA ; Inde, Vietnam, Népal récents"},
+    {"name": "Badcam", "tell": "basse résolution, flou large", "where": "ancienne Inde, Nigeria, Cambodge, Liban, Équateur ; Paraguay (2025)"}
+  ],
+
+  "oneLook": [
+    {"tell": "Tuba (snorkel) sur la voiture Google + Toyota qui suit", "country": "Kenya"},
+    {"tell": "Voiture avec une tente à l'arrière", "country": "Mongolie"},
+    {"tell": "Scotch noir sur une barre de toit (anciennes images)", "country": "Ghana"},
+    {"tell": "Voiture rouge, Gen 3, routes défoncées", "country": "Ukraine"},
+    {"tell": "Voiture de police ou SUV qui suit la voiture Google", "country": "Nigeria"},
+    {"tell": "Voiture Gen 4 bleu ciel en Afrique australe", "country": "Afrique du Sud"},
+    {"tell": "Plateau de pick-up argenté en regardant vers le bas", "country": "Île Christmas"},
+    {"tell": "Plaques jaunes avant et arrière en Europe", "country": "Pays-Bas (ou Luxembourg)"},
+    {"tell": "Plaques jaunes en Amérique latine", "country": "Colombie"},
+    {"tell": "Plaques bleues à lettres blanches en Afrique", "country": "Sénégal"},
+    {"tell": "Plaques rouges", "country": "Bhoutan"},
+    {"tell": "Bande bleue aux deux extrémités de la plaque", "country": "Italie (ou Albanie)"},
+    {"tell": "Bande jaune à droite de la plaque", "country": "Portugal"},
+    {"tell": "Bollard blanc avec bande rouge sur tout le tour", "country": "Pologne"},
+    {"tell": "Deux rectangles orange à l'avant du bollard", "country": "Tchéquie"},
+    {"tell": "Bollards jaunes", "country": "Islande"},
+    {"tell": "Petits poteaux en bois moitié jaune moitié rouge, toits en herbe", "country": "Îles Féroé"},
+    {"tell": "Asphalte rougeâtre + panneaux suédois", "country": "Åland"},
+    {"tell": "Lignes centrales jaunes en Europe", "country": "Norvège"},
+    {"tell": "Ligne centrale blanche + espagnol en Amérique du Sud", "country": "Chili"},
+    {"tell": "Croix grise au dos des panneaux", "country": "Colombie"},
+    {"tell": "ARRÊT sur le panneau stop", "country": "Canada (Québec)"},
+    {"tell": "Portugais + chinois + conduite à gauche", "country": "Macao"},
+    {"tell": "Voitures américaines roulant à gauche", "country": "Îles Vierges américaines"},
+    {"tell": "Écriture géorgienne", "country": "Géorgie"},
+    {"tell": "Hangeul", "country": "Corée du Sud"},
+    {"tell": "Écriture bengali", "country": "Bangladesh"},
+    {"tell": "Écriture cingalaise", "country": "Sri Lanka"}
+  ]
+}
